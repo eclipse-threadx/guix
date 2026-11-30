@@ -402,6 +402,7 @@ INT                     overflow_embedding_count = 0;
 INT                     valid_isolate_count = 0;
 INT                     index = 0;
 INT                     end_index;
+INT                     depth;
 GX_UBYTE                level;
 ULONG                   type;
 GX_BIDI_UNIT           *unit;
@@ -493,13 +494,32 @@ GX_BIDI_UNIT           *unit;
         case GX_BIDI_CHARACTER_TYPE_FSI:
             if (type == GX_BIDI_CHARACTER_TYPE_FSI)
             {
+                /* Rule X5c: the FSI's text ends at its matching PDI (BD9), or at
+                   the end of the paragraph when it has none. */
+                depth = 0;
                 for (end_index = index + 1; end_index < context -> gx_bidi_context_unit_count; end_index++)
                 {
-                    if (context -> gx_bidi_context_unit_list[end_index].gx_bidi_unit_type == GX_BIDI_CHARACTER_TYPE_PDI)
+                    switch (context -> gx_bidi_context_unit_list[end_index].gx_bidi_unit_type)
+                    {
+                    case GX_BIDI_CHARACTER_TYPE_RLI:
+                    case GX_BIDI_CHARACTER_TYPE_LRI:
+                    case GX_BIDI_CHARACTER_TYPE_FSI:
+                        depth++;
+                        break;
+
+                    case GX_BIDI_CHARACTER_TYPE_PDI:
+                        depth--;
+                        break;
+                    }
+
+                    if (depth < 0)
                     {
                         break;
                     }
                 }
+
+                /* Last character of the FSI's text. */
+                end_index--;
 
                 /* Rule X5c: rules P2 and P3 over the text after the FSI. */
                 _gx_utility_bidi_block_level_determine(context, (UINT)(index + 1), (UINT)end_index, &level);
