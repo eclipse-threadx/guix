@@ -36,6 +36,8 @@
    3. Rules P2 and P3: an FSI is an isolate initiator like LRI and RLI, so
       the text between it and its matching PDI is skipped when a paragraph's
       or an FSI's direction is taken from its first strong character.
+   4. Rule X5c: an FSI's direction comes from the text up to its matching
+      PDI (or the end of the paragraph), not up to the first PDI after it.
 
    Every block allocated is freed. */
 
@@ -126,6 +128,21 @@ static const TEST_ORDER_CASE test_order_cases[] = {
     /* 3, P2, P3: FSI a, automatic, already correct before the fix. */
     {3, TEST_DIRECTION_AUTO, {0x2068, 0x0061},
      {0x2068, 0x0061}},
+    /* 4, X5c: FSI RLI a PDI alef PDI b, left to right. */
+    {4, GX_LANGUAGE_DIRECTION_LTR, {0x2068, 0x2067, 0x0061, 0x2069, 0x05D0, 0x2069, 0x0062},
+     {0x2068, 0x05D0, 0x2069, 0x0061, 0x2067, 0x2069, 0x0062}},
+    /* 4, X5c: FSI RLI a PDI alef PDI b, right to left. */
+    {4, GX_LANGUAGE_DIRECTION_RTL, {0x2068, 0x2067, 0x0061, 0x2069, 0x05D0, 0x2069, 0x0062},
+     {0x0062, 0x2069, 0x05D0, 0x2069, 0x0061, 0x2067, 0x2068}},
+    /* 4, X5c: FSI LRI PDI alef, automatic. */
+    {4, TEST_DIRECTION_AUTO, {0x2068, 0x2066, 0x2069, 0x05D0},
+     {0x2068, 0x05D0, 0x2069, 0x2066}},
+    /* 4, X5c: FSI a PDI alef, left to right, already correct before the fix. */
+    {4, GX_LANGUAGE_DIRECTION_LTR, {0x2068, 0x0061, 0x2069, 0x05D0},
+     {0x2068, 0x0061, 0x2069, 0x05D0}},
+    /* 4, X5c: FSI RLI a PDI b PDI alef, left to right, already correct before the fix. */
+    {4, GX_LANGUAGE_DIRECTION_LTR, {0x2068, 0x2067, 0x0061, 0x2069, 0x0062, 0x2069, 0x05D0},
+     {0x2068, 0x2067, 0x0061, 0x2069, 0x0062, 0x2069, 0x05D0}},
 };
 
 static UINT      test_failed = 0;
