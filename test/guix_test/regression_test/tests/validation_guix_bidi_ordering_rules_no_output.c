@@ -38,6 +38,9 @@
       or an FSI's direction is taken from its first strong character.
    4. Rule X5c: an FSI's direction comes from the text up to its matching
       PDI (or the end of the paragraph), not up to the first PDI after it.
+   5. Definition BD13: a level run that starts with a PDI matching no isolate
+      initiator starts its own isolating run sequence, however many unmatched
+      PDIs came before it.
 
    Every block allocated is freed. */
 
@@ -143,6 +146,29 @@ static const TEST_ORDER_CASE test_order_cases[] = {
     /* 4, X5c: FSI RLI a PDI b PDI alef, left to right, already correct before the fix. */
     {4, GX_LANGUAGE_DIRECTION_LTR, {0x2068, 0x2067, 0x0061, 0x2069, 0x0062, 0x2069, 0x05D0},
      {0x2068, 0x2067, 0x0061, 0x2069, 0x0062, 0x2069, 0x05D0}},
+    /* 5, BD13: ( alef ZWJ LRE PDI LRE PDI bet Arabic-Indic 0, right to left. */
+    {5, GX_LANGUAGE_DIRECTION_RTL, {0x0028, 0x05D0, 0x200D, 0x202A, 0x2069, 0x202A, 0x2069, 0x05D1,
+                                    0x0660},
+     {0x2069, 0x2069, 0x0660, 0x05D1, 0x05D0, 0x0029}},
+    /* 5, BD13: space alef RLO PDI PDF PDI alef LRI RLE LRI LRO, left to right. */
+    {5, GX_LANGUAGE_DIRECTION_LTR, {0x0020, 0x05D0, 0x202E, 0x2069, 0x202C, 0x2069, 0x05D0, 0x2066,
+                                    0x202B, 0x2066, 0x202D},
+     {0x0020, 0x05D0, 0x2069, 0x2069, 0x05D0, 0x2066, 0x2066}},
+    /* 5, BD13: 1 LRE PDI PDF PDI 1, right to left. */
+    {5, GX_LANGUAGE_DIRECTION_RTL, {0x0031, 0x202A, 0x2069, 0x202C, 0x2069, 0x0031},
+     {0x0031, 0x2069, 0x2069, 0x0031}},
+    /* 5, BD13: 1 RLE PDI PDF PDI alef, left to right. */
+    {5, GX_LANGUAGE_DIRECTION_LTR, {0x0031, 0x202B, 0x2069, 0x202C, 0x2069, 0x05D0},
+     {0x0031, 0x05D0, 0x2069, 0x2069}},
+    /* 5, BD13: a RLE PDI PDF PDI 1, automatic. */
+    {5, TEST_DIRECTION_AUTO, {0x0061, 0x202B, 0x2069, 0x202C, 0x2069, 0x0031},
+     {0x0061, 0x0031, 0x2069, 0x2069}},
+    /* 5, BD13: a PDI PDI alef, right to left, already correct before the fix. */
+    {5, GX_LANGUAGE_DIRECTION_RTL, {0x0061, 0x2069, 0x2069, 0x05D0},
+     {0x05D0, 0x2069, 0x2069, 0x0061}},
+    /* 5, BD13: a PDI alef, right to left, already correct before the fix. */
+    {5, GX_LANGUAGE_DIRECTION_RTL, {0x0061, 0x2069, 0x05D0},
+     {0x05D0, 0x2069, 0x0061}},
 };
 
 static UINT      test_failed = 0;
