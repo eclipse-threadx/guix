@@ -1063,7 +1063,10 @@ GX_BIDI_UNIT        *unit;
             last_isolate_run_entry = isolate_run_entry;
         }
 
-        if (unit -> gx_bidi_unit_code == GX_BIDI_DIRECTION_FORMAT_PDI)
+        /* Only a PDI that matches an open isolate initiator closes it; a level
+           run that starts with an unmatched PDI starts its own sequence (BD13). */
+        if ((unit -> gx_bidi_unit_code == GX_BIDI_DIRECTION_FORMAT_PDI) &&
+            (isolate_initiator_count > 0))
         {
             isolate_initiator_count--;
         }
