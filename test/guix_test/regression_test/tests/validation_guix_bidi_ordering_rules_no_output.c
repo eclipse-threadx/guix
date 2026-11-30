@@ -33,6 +33,9 @@
       override, pop or boundary neutral) takes the level of the character
       before it, or the paragraph level at the start of the line, so it does
       not split a run that rule L2 reverses.
+   3. Rules P2 and P3: an FSI is an isolate initiator like LRI and RLI, so
+      the text between it and its matching PDI is skipped when a paragraph's
+      or an FSI's direction is taken from its first strong character.
 
    Every block allocated is freed. */
 
@@ -108,6 +111,21 @@ static const TEST_ORDER_CASE test_order_cases[] = {
     /* 2, L1, retained X9 characters: a RLE b PDF 1, right to left, already correct before the fix. */
     {2, GX_LANGUAGE_DIRECTION_RTL, {0x0061, 0x202B, 0x0062, 0x202C, 0x0031},
      {0x0061, 0x0062, 0x0031}},
+    /* 3, P2, P3: FSI alef, automatic. */
+    {3, TEST_DIRECTION_AUTO, {0x2068, 0x05D0},
+     {0x2068, 0x05D0}},
+    /* 3, P2, P3: FSI a PDI alef, automatic. */
+    {3, TEST_DIRECTION_AUTO, {0x2068, 0x0061, 0x2069, 0x05D0},
+     {0x05D0, 0x2069, 0x0061, 0x2068}},
+    /* 3, P2, P3: FSI FSI alef PDI a, left to right. */
+    {3, GX_LANGUAGE_DIRECTION_LTR, {0x2068, 0x2068, 0x05D0, 0x2069, 0x0061},
+     {0x2068, 0x2068, 0x05D0, 0x2069, 0x0061}},
+    /* 3, P2, P3: RLI alef PDI a, automatic, already correct before the fix. */
+    {3, TEST_DIRECTION_AUTO, {0x2067, 0x05D0, 0x2069, 0x0061},
+     {0x2067, 0x05D0, 0x2069, 0x0061}},
+    /* 3, P2, P3: FSI a, automatic, already correct before the fix. */
+    {3, TEST_DIRECTION_AUTO, {0x2068, 0x0061},
+     {0x2068, 0x0061}},
 };
 
 static UINT      test_failed = 0;
