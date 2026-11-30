@@ -160,8 +160,8 @@ if [ "$1" = "--merge" ]; then
     # container. It is the union, not gcovr's merged report, because the union
     # counts branches in the source while the merged report counts one per
     # basic-block numbering.
-    min_line=${GX_COVERAGE_MIN_LINE:-99.8132}
-    min_branch=${GX_COVERAGE_MIN_BRANCH:-99.2802}
+    min_line=${GX_COVERAGE_MIN_LINE:-99.8133}
+    min_branch=${GX_COVERAGE_MIN_BRANCH:-99.2806}
 
     # Run after the reports are written, so a failed check still leaves behind
     # the reports that explain it. Staged, so the union reads exactly the files
