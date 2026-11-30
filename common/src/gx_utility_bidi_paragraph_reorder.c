@@ -2283,6 +2283,7 @@ GX_BOOL       check_before;
 GX_BIDI_UNIT *unit;
 GX_BIDI_UNIT *pre_unit;
 USHORT        mirror;
+GX_UBYTE      pre_level;
 
     for (index = start_index; index <= end_index; index++)
     {
@@ -2353,6 +2354,25 @@ USHORT        mirror;
             }
         }
     }
+
+    /* Characters removed by rule X9 take the level of the preceding character,
+       or the paragraph embedding level at the start of the line (UAX #9 section
+       5.2, rule L1), so that they do not split a run that rule L2 reverses. */
+    pre_level = context -> gx_bidi_context_base_level;
+    unit = &context -> gx_bidi_context_unit_list[start_index];
+    for (index = start_index; index <= end_index; index++)
+    {
+        if (unit -> gx_bidi_unit_type == GX_BIDI_CHARACTER_TYPE_BN)
+        {
+            unit -> gx_bidi_unit_level = pre_level;
+        }
+        else
+        {
+            pre_level = unit -> gx_bidi_unit_level;
+        }
+        unit++;
+    }
+
     return GX_SUCCESS;
 }
 

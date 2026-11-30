@@ -29,6 +29,10 @@
    1. Rule X10: the end-of-sequence type of an isolating run sequence whose
       last character is an isolate initiator with no matching PDI comes from
       the paragraph embedding level, not from the level of the next run.
+   2. Rules X9 and L1 (section 5.2): a character X9 removes (an embedding,
+      override, pop or boundary neutral) takes the level of the character
+      before it, or the paragraph level at the start of the line, so it does
+      not split a run that rule L2 reverses.
 
    Every block allocated is freed. */
 
@@ -86,6 +90,24 @@ static const TEST_ORDER_CASE test_order_cases[] = {
     /* 1, X10: alef RLI a PDI alef, left to right, already correct before the fix. */
     {1, GX_LANGUAGE_DIRECTION_LTR, {0x05D0, 0x2067, 0x0061, 0x2069, 0x05D0},
      {0x05D0, 0x2069, 0x0061, 0x2067, 0x05D0}},
+    /* 2, L1, retained X9 characters: LRO 1 PDF LRE alef a space, right to left. */
+    {2, GX_LANGUAGE_DIRECTION_RTL, {0x202D, 0x0031, 0x202C, 0x202A, 0x05D0, 0x0061, 0x0020},
+     {0x0020, 0x0031, 0x05D0, 0x0061}},
+    /* 2, L1, retained X9 characters: ( LRO a LRE alef 1 (, left to right. */
+    {2, GX_LANGUAGE_DIRECTION_LTR, {0x0028, 0x202D, 0x0061, 0x202A, 0x05D0, 0x0031, 0x0028},
+     {0x0028, 0x0061, 0x0031, 0x05D0, 0x0028}},
+    /* 2, L1, retained X9 characters: ( Arabic-Indic 0 RLE bet Arabic-Indic 0 LRO, automatic. */
+    {2, TEST_DIRECTION_AUTO, {0x0028, 0x0660, 0x202B, 0x05D1, 0x0660, 0x202D},
+     {0x0660, 0x0660, 0x05D1, 0x0029}},
+    /* 2, L1, retained X9 characters: ( RLE b bet PDF 1 ZWJ, right to left. */
+    {2, GX_LANGUAGE_DIRECTION_RTL, {0x0028, 0x202B, 0x0062, 0x05D1, 0x202C, 0x0031, 0x200D},
+     {0x05D1, 0x0062, 0x0031, 0x0029}},
+    /* 2, L1, retained X9 characters: alef ZWJ bet, left to right, already correct before the fix. */
+    {2, GX_LANGUAGE_DIRECTION_LTR, {0x05D0, 0x200D, 0x05D1},
+     {0x05D1, 0x05D0}},
+    /* 2, L1, retained X9 characters: a RLE b PDF 1, right to left, already correct before the fix. */
+    {2, GX_LANGUAGE_DIRECTION_RTL, {0x0061, 0x202B, 0x0062, 0x202C, 0x0031},
+     {0x0061, 0x0062, 0x0031}},
 };
 
 static UINT      test_failed = 0;
