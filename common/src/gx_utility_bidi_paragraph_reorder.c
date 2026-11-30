@@ -364,6 +364,8 @@ GX_BIDI_UNIT *unit;
 
         case GX_BIDI_CHARACTER_TYPE_RLI:
         case GX_BIDI_CHARACTER_TYPE_LRI:
+        case GX_BIDI_CHARACTER_TYPE_FSI:
+            /* Rule P2 skips the text of every isolate, FSI included. */
             isolate_count++;
             break;
 
@@ -535,7 +537,8 @@ GX_BIDI_UNIT           *unit;
                     }
                 }
 
-                _gx_utility_bidi_block_level_determine(context, (UINT)index, (UINT)end_index, &level);
+                /* Rule X5c: rules P2 and P3 over the text after the FSI. */
+                _gx_utility_bidi_block_level_determine(context, (UINT)(index + 1), (UINT)end_index, &level);
 
                 if (level == 1)
                 {
