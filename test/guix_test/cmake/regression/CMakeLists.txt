@@ -1294,7 +1294,8 @@ set(glyph_draw_multi_lang_16bpp_REG_TESTS guix_glyph_draw_multi_lang_16bpp)
 set(glyph_draw_multi_lang_32bpp_FILE_LIST
     demo_glyph_draw_multi_lang_32bpp.c glyph_draw_multi_lang_32bpp_resources.c
     glyph_draw_multi_lang_32bpp_specifications.c)
-set(glyph_draw_multi_lang_32bpp_REG_TESTS guix_glyph_draw_multi_lang_32bpp)
+set(glyph_draw_multi_lang_32bpp_REG_TESTS guix_glyph_draw_multi_lang_32bpp
+                                           guix_glyph_1bit_draw_bounds_no_output)
 
 set(glyph_draw_multi_lang_8bpp_FILE_LIST
     demo_glyph_draw_multi_lang_8bpp.c glyph_draw_multi_lang_8bpp_resources.c
