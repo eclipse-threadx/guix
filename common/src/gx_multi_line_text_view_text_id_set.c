@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -82,12 +83,10 @@
 UINT _gx_multi_line_text_view_text_id_set(GX_MULTI_LINE_TEXT_VIEW *text_view,
                                           GX_RESOURCE_ID text_id)
 {
-    if (text_view -> gx_widget_style & GX_STYLE_TEXT_COPY)
+    if (text_view -> gx_widget_status & GX_STATUS_TEXT_COPIED)
     {
-        if (text_view -> gx_multi_line_text_view_text.gx_string_ptr)
-        {
-            _gx_system_memory_free((void *)text_view -> gx_multi_line_text_view_text.gx_string_ptr);
-        }
+        _gx_system_memory_free((void *)text_view -> gx_multi_line_text_view_text.gx_string_ptr);
+        text_view -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
     }
 
     text_view -> gx_multi_line_text_view_text_id = text_id;
