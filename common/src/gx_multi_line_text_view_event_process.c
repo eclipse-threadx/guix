@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -142,8 +143,7 @@ UINT _gx_multi_line_text_view_event_process(GX_MULTI_LINE_TEXT_VIEW *text_view, 
 #endif
 
     case GX_EVENT_DELETE:
-        if ((text_view -> gx_widget_style & GX_STYLE_TEXT_COPY) &&
-            text_view -> gx_multi_line_text_view_text.gx_string_ptr &&
+        if ((text_view -> gx_widget_status & GX_STATUS_TEXT_COPIED) &&
             text_view -> gx_multi_line_text_view_text_id == 0)
         {
             if (!_gx_system_memory_free)
@@ -153,6 +153,7 @@ UINT _gx_multi_line_text_view_event_process(GX_MULTI_LINE_TEXT_VIEW *text_view, 
             _gx_system_memory_free((void *)text_view -> gx_multi_line_text_view_text.gx_string_ptr);
             text_view -> gx_multi_line_text_view_text.gx_string_ptr = GX_NULL;
             text_view -> gx_multi_line_text_view_text.gx_string_length = 0;
+            text_view -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
         }
         
 #if defined(GX_DYNAMIC_BIDI_TEXT_SUPPORT)

@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -78,7 +79,7 @@ UINT _gx_string_scroll_wheel_string_id_list_set(GX_STRING_SCROLL_WHEEL *wheel,
 {
 UINT status;
 
-    if (wheel -> gx_widget_style & GX_STYLE_TEXT_COPY)
+    if (wheel -> gx_widget_status & GX_STATUS_TEXT_COPIED)
     {
 #if defined(GX_ENABLE_DEPRECATED_STRING_API)
         if (wheel -> gx_string_scroll_wheel_string_list_deprecated)
@@ -106,6 +107,7 @@ UINT status;
     wheel -> gx_string_scroll_wheel_string_id_list = string_id_list;
     wheel -> gx_string_scroll_wheel_string_list = GX_NULL;
     wheel -> gx_string_scroll_wheel_string_list_buffer_size = 0;
+    wheel -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
 #if defined(GX_ENABLE_DEPRECATED_STRING_API)
     wheel -> gx_string_scroll_wheel_string_list_deprecated = GX_NULL;
 #endif

@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -770,6 +771,7 @@ typedef struct GX_STRING_STRUCT
 
 #define GX_STATUS_NAV_STOP                  0x00000100UL
 #define GX_STATUS_NAV_PARENT                0x00000200UL
+#define GX_STATUS_TEXT_COPIED               0x00000400UL
 
 #define GX_STATUS_MOVABLE                   0x00001000UL
 #define GX_STATUS_BUTTON_DERIVED            0x00002000UL

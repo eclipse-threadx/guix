@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -141,9 +142,35 @@ UINT status = GX_SUCCESS;
 
     button -> gx_text_button_text_id = 0;
 
+    if (button -> gx_widget_status & GX_STATUS_TEXT_COPIED)
+    {
+        if (!(button -> gx_widget_style & GX_STYLE_TEXT_COPY))
+        {
+            /* The style was removed: free the copy rather than keep it. */
+            if (_gx_system_memory_free == GX_NULL)
+            {
+                return GX_SYSTEM_MEMORY_ERROR;
+            }
+
+            _gx_system_memory_free((void *)button -> gx_text_button_string.gx_string_ptr);
+        }
+    }
+    else
+    {
+        /* Never reuse or free a string the widget did not copy. */
+        button -> gx_text_button_string.gx_string_ptr = GX_NULL;
+    }
+
+    button -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
+
     if (button -> gx_widget_style & GX_STYLE_TEXT_COPY)
     {
         status = _gx_system_private_string_copy(&button -> gx_text_button_string, string);
+
+        if (button -> gx_text_button_string.gx_string_ptr)
+        {
+            button -> gx_widget_status |= GX_STATUS_TEXT_COPIED;
+        }
     }
     else
     {

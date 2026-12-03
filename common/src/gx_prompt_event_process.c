@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -79,7 +80,7 @@ UINT  _gx_prompt_event_process(GX_PROMPT *prompt, GX_EVENT *event_ptr)
     switch (event_ptr -> gx_event_type)
     {
     case GX_EVENT_DELETE:
-        if ((prompt -> gx_widget_style & GX_STYLE_TEXT_COPY) && prompt -> gx_prompt_string.gx_string_ptr)
+        if (prompt -> gx_widget_status & GX_STATUS_TEXT_COPIED)
 	    {
 	        if (!_gx_system_memory_free)
 	        {
@@ -88,6 +89,7 @@ UINT  _gx_prompt_event_process(GX_PROMPT *prompt, GX_EVENT *event_ptr)
 	        _gx_system_memory_free((void *)prompt -> gx_prompt_string.gx_string_ptr);
 	        prompt -> gx_prompt_string.gx_string_ptr = GX_NULL;
 	        prompt -> gx_prompt_string.gx_string_length = 0;
+                prompt -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
 	    }
 #if defined(GX_DYNAMIC_BIDI_TEXT_SUPPORT)
 

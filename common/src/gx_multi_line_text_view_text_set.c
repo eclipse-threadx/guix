@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -149,9 +150,35 @@ UINT _gx_multi_line_text_view_text_set_ext(GX_MULTI_LINE_TEXT_VIEW *text_view, G
 {
 UINT status = GX_SUCCESS;
 
+    if (text_view -> gx_widget_status & GX_STATUS_TEXT_COPIED)
+    {
+        if (!(text_view -> gx_widget_style & GX_STYLE_TEXT_COPY))
+        {
+            /* The style was removed: free the copy rather than keep it. */
+            if (_gx_system_memory_free == GX_NULL)
+            {
+                return GX_SYSTEM_MEMORY_ERROR;
+            }
+
+            _gx_system_memory_free((void *)text_view -> gx_multi_line_text_view_text.gx_string_ptr);
+        }
+    }
+    else
+    {
+        /* Never reuse or free a string the widget did not copy. */
+        text_view -> gx_multi_line_text_view_text.gx_string_ptr = GX_NULL;
+    }
+
+    text_view -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
+
     if (text_view -> gx_widget_style & GX_STYLE_TEXT_COPY)
     {
         status = _gx_system_private_string_copy(&text_view -> gx_multi_line_text_view_text, text);
+
+        if (text_view -> gx_multi_line_text_view_text.gx_string_ptr)
+        {
+            text_view -> gx_widget_status |= GX_STATUS_TEXT_COPIED;
+        }
     }
     else
     {

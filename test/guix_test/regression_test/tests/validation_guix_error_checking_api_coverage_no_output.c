@@ -1886,6 +1886,7 @@ GX_STRING                   string;
 
     _gx_system_memory_free = 0;
     prompt.gx_widget_style = GX_STYLE_TEXT_COPY;
+    prompt.gx_widget_status |= GX_STATUS_TEXT_COPIED;
     prompt.gx_prompt_string.gx_string_ptr = (GX_CONST GX_CHAR *)&color;
     status = gx_prompt_text_id_set(&prompt, 1); //should return GX_SYSTEM_MEMORY_ERROR
     EXPECT_EQ(GX_SYSTEM_MEMORY_ERROR, status);

@@ -1919,7 +1919,8 @@ set(widgets_with_private_string_FILE_LIST
     widgets_with_private_string_resources.c
     widgets_with_private_string_specifications.c)
 set(widgets_with_private_string_REG_TESTS guix_widgets_with_private_string
-                                          guix_private_string_delete_no_output)
+                                          guix_private_string_delete_no_output
+                                          guix_text_copy_ownership_no_output)
 
 set(system_screen_stack_FILE_LIST
     demo_guix_system_screen_stack.c system_screen_stack_resources.c

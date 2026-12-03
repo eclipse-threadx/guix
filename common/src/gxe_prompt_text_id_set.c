@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -85,7 +86,7 @@ UINT status;
         return(GX_PTR_ERROR);
     }
 
-    if (prompt -> gx_prompt_string.gx_string_ptr && (prompt -> gx_widget_style & GX_STYLE_TEXT_COPY))
+    if (prompt -> gx_widget_status & GX_STATUS_TEXT_COPIED)
     {
         if (_gx_system_memory_free == GX_NULL)
         {

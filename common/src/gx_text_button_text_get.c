@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -151,7 +152,7 @@ GX_DISPLAY                 *display;
     }
     else
     {
-        _gx_system_private_string_get(&button -> gx_text_button_string, return_text, button -> gx_widget_style);
+        _gx_system_private_string_get(&button -> gx_text_button_string, return_text, button -> gx_widget_status);
     }
 
 #if defined(GX_DYNAMIC_BIDI_TEXT_SUPPORT)

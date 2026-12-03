@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -82,25 +83,45 @@ UINT _gx_string_scroll_wheel_string_list_set(GX_STRING_SCROLL_WHEEL *wheel,
 {
 UINT status = GX_SUCCESS;
 
-    if (wheel -> gx_widget_style & GX_STYLE_TEXT_COPY)
+    if (wheel -> gx_widget_status & GX_STATUS_TEXT_COPIED)
     {
-        if (wheel -> gx_string_scroll_wheel_string_list)
+        /* Free the copy unless it is a list of this kind that the new copy can reuse. */
+        if (wheel -> gx_string_scroll_wheel_string_list || !(wheel -> gx_widget_style & GX_STYLE_TEXT_COPY))
         {
             if (_gx_system_memory_free == GX_NULL)
             {
                 return GX_SYSTEM_MEMORY_ERROR;
             }
 
-            _gx_system_memory_free((void *)wheel -> gx_string_scroll_wheel_string_list);
+            if (wheel -> gx_string_scroll_wheel_string_list)
+            {
+                _gx_system_memory_free((void *)wheel -> gx_string_scroll_wheel_string_list);
+            }
+            else
+            {
+                _gx_system_memory_free((void *)wheel -> gx_string_scroll_wheel_string_list_deprecated);
+                wheel -> gx_string_scroll_wheel_string_list_deprecated = GX_NULL;
+            }
         }
+    }
+    else
+    {
+        /* Never reuse or free a list the wheel did not copy. */
+        wheel -> gx_string_scroll_wheel_string_list_deprecated = GX_NULL;
     }
 
     wheel -> gx_string_scroll_wheel_string_list = GX_NULL;
     wheel -> gx_string_scroll_wheel_string_list_buffer_size = 0;
+    wheel -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
 
     if (wheel -> gx_widget_style & GX_STYLE_TEXT_COPY)
     {
         status = _gx_system_private_string_list_copy(&wheel -> gx_string_scroll_wheel_string_list_deprecated, string_list, string_count);
+
+        if (wheel -> gx_string_scroll_wheel_string_list_deprecated)
+        {
+            wheel -> gx_widget_status |= GX_STATUS_TEXT_COPIED;
+        }
     }
     else
     {
@@ -168,26 +189,51 @@ UINT _gx_string_scroll_wheel_string_list_set_ext(GX_STRING_SCROLL_WHEEL *wheel,
 {
 UINT status = GX_SUCCESS;
 
-#if defined(GX_ENABLE_DEPRECATED_STRING_API)
-    if (wheel -> gx_widget_style & GX_STYLE_TEXT_COPY)
+    if (wheel -> gx_widget_status & GX_STATUS_TEXT_COPIED)
     {
-        if (wheel -> gx_string_scroll_wheel_string_list_deprecated)
+        /* Free the copy unless it is a list of this kind that the new copy can reuse. */
+        if ((wheel -> gx_string_scroll_wheel_string_list == GX_NULL) || !(wheel -> gx_widget_style & GX_STYLE_TEXT_COPY))
         {
             if (_gx_system_memory_free == GX_NULL)
             {
                 return GX_SYSTEM_MEMORY_ERROR;
             }
 
-            _gx_system_memory_free((void *)wheel -> gx_string_scroll_wheel_string_list_deprecated);
+            if (wheel -> gx_string_scroll_wheel_string_list)
+            {
+                _gx_system_memory_free((void *)wheel -> gx_string_scroll_wheel_string_list);
+                wheel -> gx_string_scroll_wheel_string_list = GX_NULL;
+                wheel -> gx_string_scroll_wheel_string_list_buffer_size = 0;
+            }
+#if defined(GX_ENABLE_DEPRECATED_STRING_API)
+            else
+            {
+                _gx_system_memory_free((void *)wheel -> gx_string_scroll_wheel_string_list_deprecated);
+            }
+#endif
         }
     }
+    else
+    {
+        /* Never reuse or free a list the wheel did not copy. */
+        wheel -> gx_string_scroll_wheel_string_list = GX_NULL;
+        wheel -> gx_string_scroll_wheel_string_list_buffer_size = 0;
+    }
+
+#if defined(GX_ENABLE_DEPRECATED_STRING_API)
     wheel -> gx_string_scroll_wheel_string_list_deprecated = GX_NULL;
 #endif
+    wheel -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
 
     if (wheel -> gx_widget_style & GX_STYLE_TEXT_COPY)
     {
         status = _gx_system_private_string_list_copy_ext((GX_STRING **)&wheel -> gx_string_scroll_wheel_string_list,
                                                          &wheel -> gx_string_scroll_wheel_string_list_buffer_size, string_list, string_count);
+
+        if (wheel -> gx_string_scroll_wheel_string_list)
+        {
+            wheel -> gx_widget_status |= GX_STATUS_TEXT_COPIED;
+        }
     }
     else
     {

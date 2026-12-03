@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -75,12 +76,10 @@ UINT  _gx_text_button_text_id_set(GX_TEXT_BUTTON *button, GX_RESOURCE_ID text_id
 {
     button -> gx_text_button_text_id = text_id;
 
-    if (button -> gx_widget_style & GX_STYLE_TEXT_COPY)
+    if (button -> gx_widget_status & GX_STATUS_TEXT_COPIED)
     {
-        if (button -> gx_text_button_string.gx_string_ptr)
-        {
-            _gx_system_memory_free((void *)button -> gx_text_button_string.gx_string_ptr);
-        }
+        _gx_system_memory_free((void *)button -> gx_text_button_string.gx_string_ptr);
+        button -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
     }
 
     button -> gx_text_button_string.gx_string_ptr = GX_NULL;
