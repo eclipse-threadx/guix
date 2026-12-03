@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -169,7 +170,7 @@ static ARABIC_FORM     arabic_form_table_b[] = {
 
 static ARABIC_FORM     arabic_form_table_a[] = {
     {0x0671, 0xFB50, 0xFB51, 0xFB50, 0xFB51}, /* Alef Wasla */
-    {0x0679, 0xFB66, 0xFB67, 0xFB68, 0xFB89}, /* Tteh */
+    {0x0679, 0xFB66, 0xFB67, 0xFB68, 0xFB69}, /* Tteh */
     {0x067A, 0xFB5E, 0xFB5F, 0xFB60, 0xFB61}, /* Tteheh */
     {0x067B, 0xFB52, 0xFB53, 0xFB54, 0xFB55}, /* Beeh */
     {0x067E, 0xFB56, 0xFB57, 0xFB58, 0xFB59}, /* Peh */
@@ -204,7 +205,8 @@ static ARABIC_FORM     arabic_form_table_a[] = {
     {0x06D0, 0xFBE4, 0xFBE5, 0xFBE6, 0xFBE7}, /* E */
     {0x06CB, 0xFBDE, 0xFBDF, 0xFBDE, 0xFBDF}, /* Ve */
     {0x06D2, 0xFBAE, 0xFBAF, 0xFBAE, 0xFBAF}, /* Yeh Barree */
-    {0x06D3, 0xFBB0, 0xFBB1, 0xFBB0, 0xFBB1}  /* Yeh Barree with Hamza Above */
+    {0x06D3, 0xFBB0, 0xFBB1, 0xFBB0, 0xFBB1}, /* Yeh Barree with Hamza Above */
+    {0, 0, 0, 0, 0}
 };
 
 static ARABIC_LIGATURE arabic_ligature_table[] =
