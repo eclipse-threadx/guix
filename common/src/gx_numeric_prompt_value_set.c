@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -68,6 +69,18 @@ UINT _gx_numeric_prompt_value_set(GX_NUMERIC_PROMPT *prompt, INT value)
 {
 UINT status = GX_SUCCESS;
 UINT length;
+
+    if (prompt -> gx_widget_status & GX_STATUS_TEXT_COPIED)
+    {
+        /* Free the copied string the value replaces. */
+        if (_gx_system_memory_free == GX_NULL)
+        {
+            return GX_SYSTEM_MEMORY_ERROR;
+        }
+
+        _gx_system_memory_free((void *)prompt -> gx_prompt_string.gx_string_ptr);
+        prompt -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
+    }
 
     /* Format int value to string. */
     prompt -> gx_prompt_string.gx_string_ptr = prompt -> gx_numeric_prompt_buffer;

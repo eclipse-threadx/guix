@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -70,12 +71,10 @@ UINT  _gx_prompt_text_id_set(GX_PROMPT *prompt, GX_RESOURCE_ID string_id)
     prompt -> gx_prompt_text_id = string_id;
 
     /* If text id is used, clear prompt string to avoid confuse. */
-    if (prompt -> gx_widget_style & GX_STYLE_TEXT_COPY)
+    if (prompt -> gx_widget_status & GX_STATUS_TEXT_COPIED)
     {
-        if (prompt -> gx_prompt_string.gx_string_ptr)
-        {
-            _gx_system_memory_free((void *)(prompt -> gx_prompt_string.gx_string_ptr));
-        }
+        _gx_system_memory_free((void *)(prompt -> gx_prompt_string.gx_string_ptr));
+        prompt -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
     }
 
     prompt -> gx_prompt_string.gx_string_ptr = GX_NULL;

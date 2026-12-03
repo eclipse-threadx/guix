@@ -248,7 +248,7 @@ GX_RECTANGLE          saved_dirty;
                     y_pos += (input -> gx_multi_line_text_view_line_space >> 1);
                     y_pos += (INT)first_visible_line * line_height;
 
-                    _gx_system_private_string_get(&input -> gx_multi_line_text_view_text, &private_string, input -> gx_widget_style);
+                    _gx_system_private_string_get(&input -> gx_multi_line_text_view_text, &private_string, input -> gx_widget_status);
 
                     draw_string.gx_string_ptr = " ";
                     draw_string.gx_string_length = 1;

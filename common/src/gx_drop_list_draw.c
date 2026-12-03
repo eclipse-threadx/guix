@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -94,7 +95,7 @@ ULONG        old_style;
         /* Update the widget style temporarily.  */
         if (drop_list -> gx_widget_status & GX_STATUS_HAS_FOCUS)
         {
-            child -> gx_widget_style |= ~GX_STYLE_DRAW_SELECTED;
+            child -> gx_widget_style |= GX_STYLE_DRAW_SELECTED;
         }
         else
         {
@@ -235,7 +236,7 @@ GX_BOOL           reuse_list_item = GX_FALSE;
         /* Update the widget style temporarily.  */
         if (drop_list -> gx_widget_status & GX_STATUS_HAS_FOCUS)
         {
-            selected -> gx_widget_style |= ~GX_STYLE_DRAW_SELECTED;
+            selected -> gx_widget_style |= GX_STYLE_DRAW_SELECTED;
         }
         else
         {
