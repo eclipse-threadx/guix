@@ -750,7 +750,7 @@ typedef struct GX_STRING_STRUCT
 #define GX_TYPE_RICH_TEXT_VIEW              144
 #define GX_TYPE_GENERIC_SCROLL_WHEEL        145
 
-/* A pseudo-type, used by Studio code generator */ 
+/* A pseudo-type, used by Studio code generator */
 #define GX_TYPE_TEMPLATE                    200
 
 /* Applications can define their own window types */
@@ -1116,7 +1116,7 @@ typedef GX_UBYTE GX_CHAR_CODE;
 #if !defined(GX_MOUSE_MAX_RESOLUTION)
 #define GX_MOUSE_MAX_RESOLUTION 32
 #endif
-#endif 
+#endif
 
 #if defined(GX_DYNAMIC_BIDI_TEXT_SUPPORT)
 #define GX_PROMPT_BIDI_RESOLVED_TEXT_INFO               GX_BIDI_RESOLVED_TEXT_INFO *gx_prompt_bidi_resolved_text_info;
@@ -1188,7 +1188,7 @@ typedef struct GX_VIEW_STRUCT
     GX_UBYTE           gx_glyph_advance;      /* Glyph advance                                   */ \
     GX_BYTE            gx_glyph_leading;      /* Pen x-pre-advance                               */ \
     GX_UBYTE           gx_glyph_width;                                                              \
-    GX_UBYTE           gx_glyph_height;                                                             
+    GX_UBYTE           gx_glyph_height;
 
 /* Define the Glyph type.  */
 typedef struct GX_GLYPH_STRUCT
@@ -1200,15 +1200,15 @@ typedef struct GX_GLYPH_STRUCT
 /* Define the Kerning Glyph type.  */
 typedef struct GX_KERNING_GLYPH_STRUCT
 {
-    GX_GLYPH_MEMBERS_DECLARE                                                   
-    GX_CONST GX_UBYTE *gx_kerning_table;                   /* Kerning table */ 
+    GX_GLYPH_MEMBERS_DECLARE
+    GX_CONST GX_UBYTE *gx_kerning_table;                   /* Kerning table */
 } GX_KERNING_GLYPH;
 #endif
 
 /* Define the Compressed Glyph type.  */
 typedef struct GX_COMPRESSED_GLYPH_STRUCT
 {
-    GX_GLYPH_MEMBERS_DECLARE                                                     
+    GX_GLYPH_MEMBERS_DECLARE
     USHORT             gx_glyph_map_size;                       /* Glyph size */
 } GX_COMPRESSED_GLYPH;
 
@@ -1338,7 +1338,7 @@ typedef struct GX_EVENT_STRUCT
     USHORT gx_event_sender;                                     /* ID of the event sender                   */
     union
     {
-        UINT     gx_event_timer_id;                    
+        UINT     gx_event_timer_id;
         GX_POINT gx_event_pointdata;
         GX_UBYTE gx_event_uchardata[4];
         USHORT   gx_event_ushortdata[2];
@@ -1445,7 +1445,7 @@ typedef struct GX_RADIAL_PROGRESS_BAR_INFO_STRUCT
     GX_VALUE       gx_radial_progress_bar_info_selected_brush_width;   /* width of upper track.  */
     GX_RESOURCE_ID gx_radial_progress_bar_info_normal_brush_color;     /* resource ID of color for lower track.  */
     GX_RESOURCE_ID gx_radial_progress_bar_info_selected_brush_color;   /* resource ID of color for upper track.  */
-    
+
 } GX_RADIAL_PROGRESS_BAR_INFO;
 
 /* Define radial slider information structure, this structure is used to
@@ -3257,7 +3257,7 @@ typedef struct GX_FIXED_POINT_STRUCT
 #define gx_multi_line_text_view_line_space_set                   _gx_multi_line_text_view_line_space_set
 #define gx_multi_line_text_view_scroll_info_get                  _gx_multi_line_text_view_scroll_info_get
 #if defined(GUIX_5_4_0_COMPATIBILITY)
-#define gx_multi_line_text_view_text_color_set(a, b, c)          _gx_multi_line_text_view_text_color_set((GX_MUILTI_LINE_TEXT_VIEW *)a, b, c, b)
+#define gx_multi_line_text_view_text_color_set(a, b, c)          _gx_multi_line_text_view_text_color_set((GX_MULTI_LINE_TEXT_VIEW *)a, b, c, b)
 #else
 #define gx_multi_line_text_view_text_color_set                   _gx_multi_line_text_view_text_color_set
 #endif
@@ -3320,7 +3320,7 @@ typedef struct GX_FIXED_POINT_STRUCT
 #define gx_prompt_font_set                                       _gx_prompt_font_set
 
 #if defined(GUIX_5_4_0_COMPATIBILITY)
-#define gx_prompt_text_color_set(a, b, c)                        _gx_prompt_text_color_set((GX_PROGRESS_BAR *)a, b, c, b)
+#define gx_prompt_text_color_set(a, b, c)                        _gx_prompt_text_color_set((GX_PROMPT *)a, b, c, b)
 #else
 #define gx_prompt_text_color_set                                 _gx_prompt_text_color_set
 #endif
@@ -3350,7 +3350,7 @@ typedef struct GX_FIXED_POINT_STRUCT
 #define gx_radial_progress_bar_text_draw                         _gx_radial_progress_bar_text_draw
 #define gx_radial_progress_bar_value_set                         _gx_radial_progress_bar_value_set
 
-#define gx_radial_slider_anchor_angles_set                       _gx_radial_slider_anchor_anglees_set
+#define gx_radial_slider_anchor_angles_set                       _gx_radial_slider_anchor_angles_set
 #define gx_radial_slider_animation_set                           _gx_radial_slider_animation_set
 #define gx_radial_slider_animation_start                         _gx_radial_slider_animation_start
 #define gx_radial_slider_create                                  _gx_radial_slider_create
@@ -3405,7 +3405,7 @@ typedef struct GX_FIXED_POINT_STRUCT
 #define gx_single_line_text_input_left_arrow(a)                  _gx_single_line_text_input_left_arrow((GX_SINGLE_LINE_TEXT_INPUT *)a)
 #define gx_single_line_text_input_position_get(a, b)             _gx_single_line_text_input_position_get(a, b)
 #define gx_single_line_text_input_right_arrow(a)                 _gx_single_line_text_input_right_arrow((GX_SINGLE_LINE_TEXT_INPUT *)a)
-#define gx_single_line_text_input_style_add(a, b)                _gx_single_line_text_input_style_add((GX_SINGLE_LINE_TEXT_INPUT *)a, b);
+#define gx_single_line_text_input_style_add(a, b)                _gx_single_line_text_input_style_add((GX_SINGLE_LINE_TEXT_INPUT *)a, b)
 #define gx_single_line_text_input_style_remove(a, b)             _gx_single_line_text_input_style_remove((GX_SINGLE_LINE_TEXT_INPUT *)a, b)
 #define gx_single_line_text_input_style_set(a, b)                _gx_single_line_text_input_style_set((GX_SINGLE_LINE_TEXT_INPUT *)a, b)
 #define gx_single_line_text_input_text_color_set(a, b, c, d, e)  _gx_single_line_text_input_text_color_set((GX_SINGLE_LINE_TEXT_INPUT *)a, b, c, d, e)
@@ -3458,7 +3458,7 @@ typedef struct GX_FIXED_POINT_STRUCT
 #endif
 
 #define gx_system_canvas_refresh                                 _gx_system_canvas_refresh
-#define gx_system_dirty_mark(a)                                  _gx_system_dirty_mark((GX_WIDGET *)a);
+#define gx_system_dirty_mark(a)                                  _gx_system_dirty_mark((GX_WIDGET *)a)
 #define gx_system_dirty_partial_add(a, b)                        _gx_system_dirty_partial_add((GX_WIDGET *)a, b)
 #define gx_system_draw_context_get                               _gx_system_draw_context_get
 #define gx_system_event_fold                                     _gx_system_event_fold
@@ -3499,7 +3499,7 @@ typedef struct GX_FIXED_POINT_STRUCT
 #define gx_text_button_event_process                             _gx_text_button_event_process
 #define gx_text_button_font_set                                  _gx_text_button_font_set
 #if defined(GUIX_5_4_0_COMPATIBILITY)
-#define gx_text_button_text_color_set(a, b, c)                   _gx_text_button_text_color_set((GX_TEXT_BUTTON *)a, b, c)
+#define gx_text_button_text_color_set(a, b, c)                   _gx_text_button_text_color_set((GX_TEXT_BUTTON *)a, b, c, b)
 #else
 #define gx_text_button_text_color_set                            _gx_text_button_text_color_set
 #endif
@@ -3952,7 +3952,7 @@ UINT _gx_multi_line_text_button_text_id_set(GX_MULTI_LINE_TEXT_BUTTON *button, G
 #if defined(GX_ENABLE_DEPRECATED_STRING_API)
 UINT _gx_multi_line_text_button_text_set(GX_MULTI_LINE_TEXT_BUTTON *button, GX_CONST GX_CHAR *text);
 #endif
-UINT _gx_multi_line_text_button_text_set_ext(GX_MULTI_LINE_TEXT_BUTTON *button, GX_CONST GX_STRING text);
+UINT _gx_multi_line_text_button_text_set_ext(GX_MULTI_LINE_TEXT_BUTTON *button, GX_CONST GX_STRING *text);
 
 UINT _gx_multi_line_text_input_backspace(GX_MULTI_LINE_TEXT_INPUT *text_input);
 UINT _gx_multi_line_text_input_buffer_clear(GX_MULTI_LINE_TEXT_INPUT *text_input_ptr);
@@ -4321,6 +4321,7 @@ UINT _gx_text_button_text_color_set(GX_TEXT_BUTTON *text_button,
                                     GX_RESOURCE_ID disabled_text_color_id);
 VOID _gx_text_button_text_draw(GX_TEXT_BUTTON *button);
 UINT _gx_text_button_text_get(GX_TEXT_BUTTON *button, GX_CONST GX_CHAR **return_text);
+UINT _gx_text_button_text_get_ext(GX_TEXT_BUTTON *button, GX_STRING *return_text);
 UINT _gx_text_button_text_id_set(GX_TEXT_BUTTON *button, GX_RESOURCE_ID string_id);
 #if defined(GX_ENABLE_DEPRECATED_STRING_API)
 UINT _gx_text_button_text_set(GX_TEXT_BUTTON *button, GX_CONST GX_CHAR *text);
@@ -4803,7 +4804,7 @@ UINT _gx_window_wallpaper_set(GX_WINDOW *window, GX_RESOURCE_ID wallpaper_id, GX
 #define gx_progress_bar_draw                                     _gx_progress_bar_draw
 #define gx_progress_bar_event_process                            _gxe_progress_bar_event_process
 #define gx_progress_bar_font_set                                 _gxe_progress_bar_font_set
-#define gx_progress_bar_info_set(a, b)                           _gxe_progress_bar_info_set((GX_PROGRESS_BAR *)a, b);
+#define gx_progress_bar_info_set(a, b)                           _gxe_progress_bar_info_set((GX_PROGRESS_BAR *)a, b)
 #define gx_progress_bar_pixelmap_set                             _gxe_progress_bar_pixelmap_set
 #define gx_progress_bar_range_set                                _gxe_progress_bar_range_set
 #if defined(GUIX_5_4_0_COMPATIBILITY)
@@ -4957,7 +4958,7 @@ UINT _gx_window_wallpaper_set(GX_WINDOW *window, GX_RESOURCE_ID wallpaper_id, GX
 #endif
 
 #define gx_system_canvas_refresh                                 _gxe_system_canvas_refresh
-#define gx_system_dirty_mark(a)                                  _gxe_system_dirty_mark((GX_WIDGET *)a);
+#define gx_system_dirty_mark(a)                                  _gxe_system_dirty_mark((GX_WIDGET *)a)
 #define gx_system_dirty_partial_add(a, b)                        _gxe_system_dirty_partial_add((GX_WIDGET *)a, b)
 #define gx_system_draw_context_get                               _gxe_system_draw_context_get
 #define gx_system_event_fold                                     _gxe_system_event_fold
