@@ -69,13 +69,8 @@ set(dynamic_bidi_text_no_checking_build
 # builds, because it is the only configuration that compiles the 5.4.0
 # compatibility code at all and its test reaches nearly all of it.
 #
-# The no-checking build is the one its old name promised. It does not compile
-# yet: three of gx_api.h's 5.4.0 macros on the unchecked path are wrong -- a
-# misspelled structure name in the multi-line text view's colour set, a cast
-# to the wrong widget type in the prompt's, and an argument missing from the
-# text button's -- so an application selecting this combination cannot build.
-# That is product source, so the configuration is left failing rather than
-# made to pass by avoiding the macros.
+# The no-checking build is the one its old name promised, and the only
+# configuration that compiles gx_api.h's 5.4.0 macros on the unchecked path.
 set(_5_4_0_compatible_build -DGUIX_5_4_0_COMPATIBILITY)
 set(_5_4_0_compatible_no_checking_build -DGX_DISABLE_ERROR_CHECKING
                                         -DGUIX_5_4_0_COMPATIBILITY)

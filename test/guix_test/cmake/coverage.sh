@@ -49,14 +49,12 @@ configurations()
 # merge never reads, and the merge's expected set leaves these out by reading
 # the same list.
 #
-# _5_4_0_compatible_no_checking_build cannot build its only test. Three of
-# gx_api.h's 5.4.0 macros on the unchecked path are wrong, so the library
-# compiles and nothing that calls it does, and its report is the whole
-# library at zero. Left in the merge it would add nothing to the union while
-# sitting in the expected set as though it contributed. The 5.4.0 code it
-# compiles is compiled and covered by _5_4_0_compatible_build. It leaves this
-# list when the header compiles in this configuration.
-INFORMATIONAL="_5_4_0_compatible_no_checking_build"
+# The list is empty: every configuration builds and runs its tests, and every
+# one enters the merge. A configuration belongs here when it runs and cannot
+# contribute -- its tests cannot build, so its report is the whole library at
+# zero, or every one of them reports that it does not apply -- because in the
+# merge it would sit in the expected set as though it contributed.
+INFORMATIONAL=""
 
 informational()
 {
