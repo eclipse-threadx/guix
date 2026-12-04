@@ -7,6 +7,7 @@
 #include "gx_api.h"
 #include "gx_validation_utility.h"
 #include "gx_utility.h"
+#include "gx_text_input_cursor.h"
 
 TEST_PARAM test_parameter = {
     "guix_utility_no_output", /* Test name */
@@ -69,6 +70,7 @@ UINT        expect_status;
 GX_POINT    point;
 GX_STRING   string_1;
 GX_STRING   string_2;
+GX_TEXT_INPUT_CURSOR cursor;
 
     /* Test invalid call to gx_utility_canvas_to_bmp. */
     for(index = 0; index < 3; index++)
@@ -159,6 +161,19 @@ GX_STRING   string_2;
     {
         failed_tests++;
     }
+
+    /* The core setter clears custom height; the checked API rejects zero. */
+    memset(&cursor, 0, sizeof(GX_TEXT_INPUT_CURSOR));
+    status = _gxe_text_input_cursor_height_set((GX_TEXT_INPUT_CURSOR *)&cursor, 5);
+    EXPECT_EQ(GX_SUCCESS, status);
+    EXPECT_EQ(5, cursor.gx_text_input_cursor_height);
+    EXPECT_EQ(GX_CURSOR_USE_CUSTOM_HEIGHT, cursor.gx_text_input_cursor_flags & GX_CURSOR_USE_CUSTOM_HEIGHT);
+    status = _gxe_text_input_cursor_height_set(&cursor, 0);
+    EXPECT_EQ(GX_INVALID_VALUE, status);
+    EXPECT_EQ(GX_CURSOR_USE_CUSTOM_HEIGHT, cursor.gx_text_input_cursor_flags & GX_CURSOR_USE_CUSTOM_HEIGHT);
+    status = _gx_text_input_cursor_height_set(&cursor, 0);
+    EXPECT_EQ(GX_SUCCESS, status);
+    EXPECT_EQ(0, cursor.gx_text_input_cursor_flags & GX_CURSOR_USE_CUSTOM_HEIGHT);
 
     /* Test gx_utility_math_asin. */
     angle = gx_utility_math_asin(GX_FIXED_VAL_MAKE(300));
