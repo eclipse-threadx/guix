@@ -70,7 +70,7 @@ if [ "$1" = "--merge" ]; then
     # build-type name match kept for a configuration built by hand -- so a run
     # with TX_COVERAGE unset still instruments and reports the two
     # configurations whose names end in _coverage. Without this check that run
-    # would union two of eighteen, print a plausible percentage, and nothing
+    # would union two of twenty, print a plausible percentage, and nothing
     # would say it was not GUIX's figure. The same applies to a run in which one
     # configuration failed to build and left no tracefile.
     #

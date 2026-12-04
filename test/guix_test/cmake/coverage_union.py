@@ -19,7 +19,7 @@ gcovr's --add-tracefile merge keys every branch by the basic-block pair gcov
 assigned it. Those block numbers are not a property of the source: a file that
 compiles to a different amount of code in two configurations gets its blocks
 renumbered, so the same source branch arrives under two identities and the merge
-counts it twice. GUIX has eighteen build configurations, and the feature macros
+counts it twice. GUIX has twenty build configurations, and the feature macros
 they select -- bidi text, mouse support, partial canvas, error checking -- change
 how much code a file compiles to.
 
