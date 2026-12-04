@@ -1946,7 +1946,8 @@ set(bidi_text_draw_32bpp_REG_TESTS guix_bidi_text_draw_32bpp
                                    guix_bidi_paragraph_reorder_memory_failure_no_output
                                    guix_bidi_ordering_rules_no_output
                                    guix_bidi_arabic_forms_no_output
-                                   guix_bidi_text_resolved_reset_no_output)
+                                   guix_bidi_text_resolved_reset_no_output
+                                   guix_bidi_text_widget_memory_failure_no_output)
 # An error checking test is not registered where GX_DISABLE_ERROR_CHECKING
 # compiles the checks out.
 if(NOT "-DGX_DISABLE_ERROR_CHECKING" IN_LIST ${CMAKE_BUILD_TYPE})
