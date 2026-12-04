@@ -1222,7 +1222,7 @@ set(binres_theme_static_language_REG_TESTS guix_binres_theme_static_language)
 set(drop_list_FILE_LIST
     demo_guix_drop_list.c guix_drop_list_resources.c guix_drop_list_specifications.c)
 
-set(drop_list_REG_TESTS guix_drop_list)
+set(drop_list_REG_TESTS guix_drop_list guix_widget_draw_state_no_output)
 
 set(canvas_text_view_FILE_LIST
     demo_guix_canvas_text_view.c canvas_text_view_resources.c
