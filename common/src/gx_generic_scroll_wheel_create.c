@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -88,7 +89,7 @@ UINT _gx_generic_scroll_wheel_create(GX_GENERIC_SCROLL_WHEEL *wheel,
 {
 
     /* Call default widget create. */
-    _gx_scroll_wheel_create((GX_SCROLL_WHEEL *)wheel, name, parent, total_rows, style, id, size);
+    _gx_scroll_wheel_create((GX_SCROLL_WHEEL *)wheel, name, GX_NULL, total_rows, style, id, size);
 
     wheel -> gx_widget_type = GX_TYPE_GENERIC_SCROLL_WHEEL;
     wheel -> gx_generic_scroll_wheel_top_index = 0;
