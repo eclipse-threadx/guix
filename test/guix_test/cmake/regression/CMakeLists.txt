@@ -435,6 +435,7 @@ set(all_widgets_REG_TESTS
     guix_context_string_get_no_output
     guix_display_language_table_get_no_output
     guix_string_scroll_wheel_create_no_output
+    guix_scroll_wheel_create_parent_no_output
     guix_string_scroll_wheel_event_process_no_output
     guix_string_scroll_wheel_string_list_set_no_output
     guix_system_canvas_refresh
