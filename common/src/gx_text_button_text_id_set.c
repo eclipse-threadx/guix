@@ -65,6 +65,12 @@
 /**************************************************************************/
 UINT  _gx_text_button_text_id_set(GX_TEXT_BUTTON *button, GX_RESOURCE_ID text_id)
 {
+    /* A copied text cannot be released without a free function. */
+    if ((button -> gx_widget_status & GX_STATUS_TEXT_COPIED) && (_gx_system_memory_free == GX_NULL))
+    {
+        return GX_SYSTEM_MEMORY_ERROR;
+    }
+
     button -> gx_text_button_text_id = text_id;
 
     if (button -> gx_widget_status & GX_STATUS_TEXT_COPIED)
