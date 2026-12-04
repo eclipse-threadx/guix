@@ -2234,6 +2234,8 @@ set(demo_guix_sprite_REG_TESTS guix_sprite_24xrgb)
 # Registered with an example because the build that disables the deprecated
 # string API builds only the examples. An error checking test is not
 # registered where GX_DISABLE_ERROR_CHECKING compiles the checks out.
+list(APPEND demo_guix_sprite_REG_TESTS
+     guix_text_scroll_wheel_draw_no_callback_no_output)
 if(NOT "-DGX_DISABLE_ERROR_CHECKING" IN_LIST ${CMAKE_BUILD_TYPE})
   list(APPEND demo_guix_sprite_REG_TESTS
        guix_display_active_language_set_null_table_no_output)
