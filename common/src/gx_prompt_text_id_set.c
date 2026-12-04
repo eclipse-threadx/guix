@@ -77,6 +77,12 @@
 /**************************************************************************/
 UINT  _gx_prompt_text_id_set(GX_PROMPT *prompt, GX_RESOURCE_ID string_id)
 {
+    /* A copied text cannot be released without a free function. */
+    if ((prompt -> gx_widget_status & GX_STATUS_TEXT_COPIED) && (_gx_system_memory_free == GX_NULL))
+    {
+        return GX_SYSTEM_MEMORY_ERROR;
+    }
+
     prompt -> gx_prompt_text_id = string_id;
 
     /* If text id is used, clear prompt string to avoid confuse. */

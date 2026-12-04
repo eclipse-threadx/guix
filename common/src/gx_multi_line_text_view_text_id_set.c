@@ -92,6 +92,12 @@
 UINT _gx_multi_line_text_view_text_id_set(GX_MULTI_LINE_TEXT_VIEW *text_view,
                                           GX_RESOURCE_ID text_id)
 {
+    /* A copied text cannot be released without a free function. */
+    if ((text_view -> gx_widget_status & GX_STATUS_TEXT_COPIED) && (_gx_system_memory_free == GX_NULL))
+    {
+        return GX_SYSTEM_MEMORY_ERROR;
+    }
+
     if (text_view -> gx_widget_status & GX_STATUS_TEXT_COPIED)
     {
         _gx_system_memory_free((void *)text_view -> gx_multi_line_text_view_text.gx_string_ptr);
