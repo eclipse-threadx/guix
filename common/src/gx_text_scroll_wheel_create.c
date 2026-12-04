@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -26,6 +27,7 @@
 
 #include "gx_api.h"
 #include "gx_scroll_wheel.h"
+#include "gx_widget.h"
 
 /**************************************************************************/
 /*                                                                        */
@@ -72,7 +74,7 @@ UINT  _gx_text_scroll_wheel_create(GX_TEXT_SCROLL_WHEEL *wheel,
 {
 
     /* Call default widget create. */
-    _gx_scroll_wheel_create((GX_SCROLL_WHEEL *)wheel, name, parent, total_rows, style, Id, size);
+    _gx_scroll_wheel_create((GX_SCROLL_WHEEL *)wheel, name, GX_NULL, total_rows, style, Id, size);
 
 #if defined(GX_ENABLE_DEPRECATED_STRING_API)
     wheel -> gx_text_scroll_wheel_text_get_deprecated = GX_NULL;
@@ -90,6 +92,12 @@ UINT  _gx_text_scroll_wheel_create(GX_TEXT_SCROLL_WHEEL *wheel,
 #ifdef GX_DYNAMIC_BIDI_TEXT_SUPPORT
     wheel -> gx_text_scroll_wheel_bidi_resolved_text_info = GX_NULL;
 #endif  // GX_DYNAMIC_BIDI_TEXT_SUPPORT
+
+    /* Determine if a parent widget was provided.  */
+    if (parent)
+    {
+        _gx_widget_link(parent, (GX_WIDGET *)wheel);
+    }
 
     return(GX_SUCCESS);
 }
