@@ -27,7 +27,9 @@
    a copied text of seven characters has the size header 0x00 0x0a, so a draw
    that skips nothing breaks a line, which the row count and the drawn pixels
    show. A list copy whose larger buffer cannot be allocated must leave the
-   wheel with no list, not with the block it freed. A focused drop list draws
+   wheel with no list, not with the block it freed, and a multi-line text
+   button whose larger copy cannot be allocated keeps none of its lines,
+   which pointed into that block. A focused drop list draws
    its selected entry selected, with no other style change, so the entry's
    text is never taken for a copy. */
 
@@ -85,6 +87,7 @@ static size_t                    test_page_size;
 static GX_CONST GX_CHAR          test_text[] = "abcdefg";
 static GX_CONST GX_CHAR          test_other[] = "xyz";
 static GX_CONST GX_CHAR          test_lines[] = "abcd\nfg";
+static GX_CONST GX_CHAR          test_longer[] = "abcd\nefghij";
 static GX_CONST GX_STRING        test_text_string = {test_text, sizeof(test_text) - 1};
 static GX_CONST GX_STRING        test_other_string = {test_other, sizeof(test_other) - 1};
 
@@ -431,6 +434,7 @@ ULONG              height;
 INT                lines;
 GX_STRING          line;
 GX_STRING          lines_string;
+GX_STRING          longer;
 
     /* Multi-line text view, with a line break three characters from the end: a text read from the size
        header ends on that break and counts an empty last row.  */
@@ -473,6 +477,24 @@ GX_STRING          lines_string;
     EXPECT_EQ(1, lines);
     line = test_ml_button.gx_multi_line_text_button_lines[0];
     test_check_text(&line, test_text);
+
+    /* A longer text whose copy cannot be allocated: the set frees the copy the lines point into.  */
+    longer.gx_string_ptr = test_longer;
+    longer.gx_string_length = sizeof(test_longer) - 1;
+    test_fail_allocation = 1;
+    EXPECT_EQ(GX_SYSTEM_MEMORY_ERROR, gx_multi_line_text_button_text_set_ext(&test_ml_button, &longer));
+    test_fail_allocation = 0;
+    EXPECT_EQ(0, test_ml_button.gx_multi_line_text_button_line_count);
+    test_draw((GX_WIDGET *)&test_ml_button, GX_FALSE);
+#if defined(GX_ENABLE_DEPRECATED_STRING_API)
+    EXPECT_EQ(GX_SUCCESS, gx_multi_line_text_button_text_set(&test_ml_button, test_text));
+    EXPECT_EQ(1, test_ml_button.gx_multi_line_text_button_line_count);
+    test_fail_allocation = 1;
+    EXPECT_EQ(GX_SYSTEM_MEMORY_ERROR, gx_multi_line_text_button_text_set(&test_ml_button, test_longer));
+    test_fail_allocation = 0;
+    EXPECT_EQ(0, test_ml_button.gx_multi_line_text_button_line_count);
+    test_draw((GX_WIDGET *)&test_ml_button, GX_FALSE);
+#endif
     EXPECT_EQ(GX_SUCCESS, gx_widget_delete((GX_WIDGET *)&test_ml_button));
     EXPECT_EQ(0, test_live_blocks());
 }
