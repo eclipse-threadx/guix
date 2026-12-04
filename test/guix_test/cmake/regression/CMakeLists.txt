@@ -1914,7 +1914,8 @@ set(vertical_list_32bpp_REG_TESTS
     guix_vertical_list_drag
     guix_vertical_list_event_process
     guix_vertical_list_wrap
-    guix_vertical_list_wrap_1)
+    guix_vertical_list_wrap_1
+    guix_list_widget_state_no_output)
 
 set(widgets_with_private_string_FILE_LIST
     demo_guix_widgets_with_private_string.c
