@@ -149,7 +149,7 @@ if [ "$1" = "--merge" ]; then
     done
 
     # The gate is a ratchet: it sits at the union the complete run measures on
-    # CI, 47163/47217 lines and 26083/26197 branches over 1310 files, truncated
+    # CI, 47166/47220 lines and 26085/26199 branches over 1310 files, truncated
     # to four decimal places. It is compared against the unrounded ratio, so a
     # run passes at this figure and fails if a single line or branch it covers
     # is lost; at the two places coverage_union.py prints, three lines or two
