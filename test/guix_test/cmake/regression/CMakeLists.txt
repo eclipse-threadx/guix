@@ -2223,7 +2223,8 @@ set(demo_guix_sprite_FILE_LIST demo_guix_sprite.c guix_sprite_resources.c
 # Registered with an example because the build that disables the deprecated
 # string API builds only the examples.
 set(demo_guix_sprite_REG_TESTS guix_sprite_24xrgb
-                               guix_display_active_language_set_null_table_no_output)
+                               guix_display_active_language_set_null_table_no_output
+                               guix_string_scroll_wheel_text_no_output)
 
 set(demo_guix_thermostat_FILE_LIST demo_guix_thermostat.c guix_thermostat_resources.c
                          guix_thermostat_specifications.c)
