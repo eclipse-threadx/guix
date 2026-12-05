@@ -1948,7 +1948,8 @@ set(bidi_text_draw_32bpp_REG_TESTS guix_bidi_text_draw_32bpp
                                    guix_bidi_paragraph_reorder_rules_no_output
                                    guix_bidi_ordering_rules_no_output
                                    guix_bidi_arabic_forms_no_output
-                                   guix_text_scroll_wheel_row_count_no_output)
+                                   guix_text_scroll_wheel_row_count_no_output
+                                   guix_bidi_prompt_resolved_text_no_output)
 
 set(bidi_text_line_break_runtime_FILE_LIST
     demo_guix_bidi_text_line_break_runtime.c
