@@ -218,10 +218,14 @@ GX_BOOL           reuse_list_item = GX_FALSE;
             /* Make the first list child as the selected widget temporarily.  */
             selected = _gx_widget_first_client_child_get((GX_WIDGET *)list);
 
-            /* Call the list callback function to create the selected widget.  */
-            list -> gx_vertical_list_callback(list, selected, selected_index);
+            /* A list with no child has no widget to reuse.  */
+            if (selected)
+            {
+                /* Call the list callback function to create the selected widget.  */
+                list -> gx_vertical_list_callback(list, selected, selected_index);
 
-            reuse_list_item = GX_TRUE;
+                reuse_list_item = GX_TRUE;
+            }
         }
     }
 
