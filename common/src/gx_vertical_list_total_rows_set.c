@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -155,6 +156,7 @@ GX_SCROLLBAR *pScroll;
         }
         else
         {
+            _gx_system_unlock();
             return GX_FAILURE;
         }
     }
