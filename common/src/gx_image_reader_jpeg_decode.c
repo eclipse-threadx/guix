@@ -2178,7 +2178,7 @@ GX_BYTE    sign = 1;
         put += (jpeg_info -> gx_jpeg_output_height - ypos - 1 - yend) * jpeg_info -> gx_jpeg_output_bpp;
 
 #if defined(GX_ENABLE_ARM_HELIUM)
-        ystart = (v << 3) - 1 - yend;
+        ystart = 0;
 #else
         GX_SWAP_VALS(ystart, yend);
         sign = -1;
@@ -2195,19 +2195,14 @@ GX_BYTE    sign = 1;
     }
     else
     {
-        yoffset = _gx_jpeg_y_offset_rotated_table_ccw[h + v - 2];
-        cbcroffset = _gx_jpeg_cbcr_offset_rotated_table_ccw[v - 1];
-        
-        if(ystart)
-        {
-            for (x = 0; x < 16 - ystart; x++)
-            {
-                yoffset[x] = yoffset[ystart + x];
-                cbcroffset[x] = cbcroffset[ystart + x];
-            }
+        uint8x16_t rows = vqsubq_u8(vdupq_n_u8((uint8_t)yend), vidupq_n_u8(0, 1));
 
-            ystart = 0;
+        yoffset = vmulq_n_u8(rows, (uint8_t)(h * 8));
+        if (v == 2)
+        {
+            rows = vshrq_n_u8(rows, 1);
         }
+        cbcroffset = vshlq_n_u8(rows, 3);
     }
 #endif
 
@@ -2328,7 +2323,7 @@ UINT (*one_mcu_write)(GX_JPEG_INFO *jpeg_info, INT xpos, INT ypos, INT h, INT v)
                 for (xx = 0; xx < h && status == GX_SUCCESS; xx++)
                 {
                     /* Y */
-                    status = _gx_image_reader_jpeg_one_block_decode(jpeg_info, 0, jpeg_info -> gx_jpeg_Y_block + yy * 128 + xx * 8);
+                    status = _gx_image_reader_jpeg_one_block_decode(jpeg_info, 0, jpeg_info -> gx_jpeg_Y_block + yy * h * 64 + xx * 8);
                 }
             }
 
@@ -2616,7 +2611,7 @@ GX_JPEG_INFO *jpeg_info;
         /* Describe the allocated buffer, from the output geometry latched when
            it was created.  */
         outmap -> gx_pixelmap_data = jpeg_info -> gx_jpeg_output_buffer;
-        outmap -> gx_pixelmap_data_size = (ULONG)(jpeg_info -> gx_jpeg_output_stride * jpeg_info -> gx_jpeg_output_height);
+        outmap -> gx_pixelmap_data_size = (ULONG)jpeg_info -> gx_jpeg_output_width * jpeg_info -> gx_jpeg_output_height * jpeg_info -> gx_jpeg_output_bpp;
         outmap -> gx_pixelmap_width = (GX_VALUE)jpeg_info -> gx_jpeg_output_width;
         outmap -> gx_pixelmap_height = (GX_VALUE)jpeg_info -> gx_jpeg_output_height;
         outmap -> gx_pixelmap_flags = 0;
