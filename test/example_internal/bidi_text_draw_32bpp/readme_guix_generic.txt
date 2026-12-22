@@ -725,12 +725,12 @@ modified win32_display_driver.c to add WM_IME_CHAR window message handler.
 11/24/2014  Initial GUIX generic code version 5.2. 
 
 
-Copyright (c) 2024 Microsoft Corporation
-Copyright (c) 2026 Eclipse ThreadX contributors
+Copyright(c) 1996-2017 Express Logic, Inc.
 
-This program and the accompanying materials are made available under the
-terms of the MIT License which is available at
-https://opensource.org/licenses/MIT.
 
-SPDX-License-Identifier: MIT
+Express Logic, Inc.
+11423 West Bernardo Court
+San Diego, CA  92127
+
+www.expresslogic.com
 
