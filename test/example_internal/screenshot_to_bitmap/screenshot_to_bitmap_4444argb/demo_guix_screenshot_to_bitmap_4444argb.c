@@ -20,29 +20,6 @@
 
 #define MAX_PATH_LENGTH 255
 
-//#define USE_FILEX_API
-
-#ifdef USE_FILEX_API
-#include "fx_api.h"
-
-#define DEMO_STACK_SIZE 2048
-
-FX_MEDIA        ram_disk;
-FX_FILE         my_file;
-CHAR            *ram_disk_memory;
-
-/* Define ThreadX global data structures.  */
-
-TX_THREAD       thread_0;
-/* Define ThreadX global data structures.  */
-VOID start_filex(void* first_unused_memory);
-void    thread_0_entry(ULONG thread_input);
-VOID _fx_ram_driver(FX_MEDIA *media_ptr);
-
-unsigned char media_memory[512];
-
-#else
-#define USE_ANSI_FILEIO
 #ifdef REGRESSION_TEST_MODE
 GX_CHAR bmp_file[] = "test_screenshot_4444argb.bmp";
 GX_CHAR golden_bmp_file[] = "screenshot.bmp";
@@ -52,7 +29,6 @@ GX_CHAR scroll_wheel_golden_bmp_file[] = "scroll_wheel_screenshot.bmp";
 GX_CHAR bmp_file[] = "screenshot.bmp";
 GX_CHAR scroll_wheel_bmp_file[] = "scroll_wheel_screenshot.bmp";
 #endif
-#endif // USE_FILEX_API
 
 /* Define the ThreadX demo thread control block and stack.  */
 
@@ -100,67 +76,7 @@ VOID tx_application_define(void *first_unused_memory)
                         SCRATCHPAD_PIXELS * sizeof(GX_COLOR));
 
     start_guix();
-
-#ifdef USE_FILEX_API
-    start_filex(first_unused_memory);
-#endif
 }
-
-#ifdef USE_FILEX_API
-VOID start_filex(void* first_unused_memory)
-{
-    CHAR *pointer;
-
-    /* Put first available memory address into a character pointer.  */
-    pointer = (CHAR *)first_unused_memory;
-
-    /* Put system definition stuff in here, e.g. thread creates and other assorted
-    create information.  */
-
-    /* Create the main thread.  */
-    tx_thread_create(&thread_0, "thread 0", thread_0_entry, 0,
-        pointer, DEMO_STACK_SIZE,
-        1, 1, TX_NO_TIME_SLICE, TX_AUTO_START);
-    pointer = pointer + DEMO_STACK_SIZE;
-
-    /* Save the memory pointer for the RAM disk.  */
-    ram_disk_memory = pointer;
-
-    /* Initialize FileX.  */
-    fx_system_initialize();
-}
-
-void    thread_0_entry(ULONG thread_input)
-{
-    UINT status = 0;
-    /* Format the RAM disk - the memory for the RAM disk was setup in
-    tx_application_define above.  */
-    fx_media_format(&ram_disk,
-        _fx_ram_driver,               // Driver entry
-        ram_disk_memory,              // RAM disk memory pointer
-        media_memory,                 // Media buffer pointer
-        sizeof(media_memory),         // Media buffer size
-        "MY_RAM_DISK",                // Volume Name
-        1,                            // Number of FATs
-        32,                           // Directory Entries
-        0,                            // Hidden sectors
-        256,                          // Total sectors
-        512,                          // Sector size
-        8,                            // Sectors per cluster
-        1,                            // Heads
-        1);                           // Sectors per track
-
-
-        /* Open the RAM disk.  */
-    status = fx_media_open(&ram_disk, "RAM DISK", _fx_ram_driver, ram_disk_memory, media_memory, sizeof(media_memory));
-
-    /* Create a file called TEST.TXT in the root directory.  */
-    fx_file_create(&ram_disk, "screenshot.bmp");
-
-    /* If we get here the FileX test failed!  */
-    return;
-}
-#endif
 
 VOID start_guix(void)
 {
@@ -212,29 +128,6 @@ UINT scroll_wheel_screen_event_handler(GX_WINDOW *window, GX_EVENT *event_ptr)
     return 0;
 }
 
-#ifdef USE_FILEX_API
-UINT write_data_callback(GX_UBYTE *byte_data, UINT data_count)
-{
-    /* Write a string to the test file.  */
-    fx_file_write(&my_file, byte_data, data_count);
-
-    return GX_SUCCESS;
-}
-
-VOID generate_screen_shot()
-{
-    GX_RECTANGLE size = { 0,0,640,480 };
-
-    /* open file */
-    fx_file_open(&ram_disk, &my_file, "screenshot.bmp", FX_OPEN_FOR_WRITE);
-
-    gx_utility_canvas_to_bmp(root->gx_window_root_canvas, &size, write_data_callback);
-    /* Close file */
-
-    /* Close the test file.  */
-    fx_file_close(&my_file);
-}
-#else
 static UINT string_length_get(GX_CONST GX_CHAR* input_string, UINT max_string_length)
 {
     UINT length = 0;
@@ -318,4 +211,3 @@ VOID generate_screen_shot()
     gx_utility_canvas_to_bmp(root->gx_window_root_canvas, &size, write_data_callback);
     fclose(fp);
 }
-#endif
