@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -197,7 +198,9 @@ GX_BOOL   draw = GX_TRUE;
             xx += srcxres;
             yy += srcyres;
 
-            if (getauxstride)
+            /* Read the transparency bit only for a pixel inside the source pixelmap. */
+            if (getauxstride && (xx >= 0) && (xx < src -> gx_pixelmap_width) &&
+                (yy >= 0) && (yy < src -> gx_pixelmap_height))
             {
                 getaux = (GX_UBYTE *)src -> gx_pixelmap_aux_data;
                 getaux += yy * getauxstride;

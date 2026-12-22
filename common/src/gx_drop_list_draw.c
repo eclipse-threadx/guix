@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -94,7 +95,7 @@ ULONG        old_style;
         /* Update the widget style temporarily.  */
         if (drop_list -> gx_widget_status & GX_STATUS_HAS_FOCUS)
         {
-            child -> gx_widget_style |= ~GX_STYLE_DRAW_SELECTED;
+            child -> gx_widget_style |= GX_STYLE_DRAW_SELECTED;
         }
         else
         {
@@ -200,10 +201,14 @@ GX_BOOL           reuse_list_item = GX_FALSE;
             /* Make the first list child as the selected widget temporarily.  */
             selected = _gx_widget_first_client_child_get((GX_WIDGET *)list);
 
-            /* Call the list callback function to create the selected widget.  */
-            list -> gx_vertical_list_callback(list, selected, selected_index);
+            /* A list with no child has no widget to reuse.  */
+            if (selected)
+            {
+                /* Call the list callback function to create the selected widget.  */
+                list -> gx_vertical_list_callback(list, selected, selected_index);
 
-            reuse_list_item = GX_TRUE;
+                reuse_list_item = GX_TRUE;
+            }
         }
     }
 
@@ -235,7 +240,7 @@ GX_BOOL           reuse_list_item = GX_FALSE;
         /* Update the widget style temporarily.  */
         if (drop_list -> gx_widget_status & GX_STATUS_HAS_FOCUS)
         {
-            selected -> gx_widget_style |= ~GX_STYLE_DRAW_SELECTED;
+            selected -> gx_widget_style |= GX_STYLE_DRAW_SELECTED;
         }
         else
         {

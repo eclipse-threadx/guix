@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -72,6 +73,11 @@ UINT status;
     {
         _gx_multi_line_text_button_line_pointers_set(button);
     }
+    else
+    {
+        /* The lines may point into a copy the failed set freed: keep none.  */
+        button -> gx_multi_line_text_button_line_count = 0;
+    }
 
     return status;
 }
@@ -119,6 +125,11 @@ UINT status;
     if (status == GX_SUCCESS)
     {
         _gx_multi_line_text_button_line_pointers_set(button);
+    }
+    else
+    {
+        /* The lines may point into a copy the failed set freed: keep none.  */
+        button -> gx_multi_line_text_button_line_count = 0;
     }
     return status;
 }

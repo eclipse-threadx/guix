@@ -9,6 +9,8 @@
  * SPDX-License-Identifier: MIT
  **************************************************************************/
 
+/* Portions of this file were generated with AI assistance. */
+
 /* This is a small demo of the high-performance GUIX graphics framework. */
 
 #include <stdio.h>
@@ -42,9 +44,9 @@ unsigned char media_memory[512];
 #else
 #define USE_ANSI_FILEIO
 #ifdef REGRESSION_TEST_MODE
-GX_CHAR bmp_file[] = "test_screenshot.bmp";
+GX_CHAR bmp_file[] = "test_screenshot_4444argb.bmp";
 GX_CHAR golden_bmp_file[] = "screenshot.bmp";
-GX_CHAR scroll_wheel_bmp_file[] = "test_scroll_wheel_screenshot.bmp";
+GX_CHAR scroll_wheel_bmp_file[] = "test_scroll_wheel_screenshot_4444argb.bmp";
 GX_CHAR scroll_wheel_golden_bmp_file[] = "scroll_wheel_screenshot.bmp";
 #else
 GX_CHAR bmp_file[] = "screenshot.bmp";
@@ -289,7 +291,13 @@ VOID generate_screen_shot()
     INT len;
 
     size = scroll_wheel_screen.gx_widget_size;
+#ifdef REGRESSION_TEST_MODE
+    /* Each build configuration runs its tests in a directory of its own, so
+       writing there keeps two configurations from sharing one file.  */
+    len = 0;
+#else
     len = extract_path(__FILE__, pathname);
+#endif
 
     memcpy(pathname + len, bmp_file, sizeof(bmp_file));
     fp = fopen(pathname, "wb");
@@ -301,7 +309,6 @@ VOID generate_screen_shot()
     fclose(fp);
 
     size = scroll_wheel_screen.scroll_wheel_screen_month_wheel_1.gx_widget_size;
-    fp = fopen(scroll_wheel_bmp_file, "wb");
     memcpy(pathname + len, scroll_wheel_bmp_file, sizeof(scroll_wheel_bmp_file));
     fp = fopen(pathname, "wb");
     if (!fp)

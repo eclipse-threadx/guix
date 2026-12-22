@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -274,6 +275,7 @@ UINT      length;
             {
                 /* if our buffer is not large enough, free the current buffer */
                 _gx_system_memory_free((void *)list_ptr);
+                *ptr_address = GX_NULL;
 
                 /* and attempt to allocate a new buffer */
                 list_ptr = (GX_CHAR **)_gx_system_memory_allocator(needed_buffer_size);
@@ -420,6 +422,7 @@ UINT              length;
             {
                 /* if our buffer is not large enough, free the current buffer */
                 _gx_system_memory_free((void *)list_ptr);
+                *ptr_address = GX_NULL;
 
                 /* and attempt to allocate a new buffer */
                 list_ptr = (GX_STRING *)_gx_system_memory_allocator(needed_buffer_size);
@@ -492,7 +495,7 @@ UINT              length;
 /*  INPUT                                                                 */
 /*                                                                        */
 /*    buffer                                string buffer address         */
-/*    style                                 calling widget style          */
+/*    status                                calling widget status         */
 /*                                                                        */
 /*  OUTPUT                                                                */
 /*                                                                        */
@@ -506,7 +509,7 @@ UINT              length;
 /*    _gx_checkbox_draw                                                   */
 /*                                                                        */
 /**************************************************************************/
-VOID _gx_system_private_string_get(GX_CONST GX_STRING *input, GX_STRING *output, ULONG style)
+VOID _gx_system_private_string_get(GX_CONST GX_STRING *input, GX_STRING *output, ULONG status)
 {
 GX_UBYTE *temp;
 
@@ -518,7 +521,7 @@ GX_UBYTE *temp;
         return;
     }
 
-    if (style & GX_STYLE_TEXT_COPY)
+    if (status & GX_STATUS_TEXT_COPIED)
     {
         /* If the string has been dynamically copied, then the first two bytes of
            the string buffer hold the buffer size. Skip those bytes and return
@@ -556,7 +559,7 @@ GX_UBYTE *temp;
 /*  INPUT                                                                 */
 /*                                                                        */
 /*    buffer                                string buffer address         */
-/*    style                                 calling widget style          */
+/*    status                                calling widget status         */
 /*                                                                        */
 /*  OUTPUT                                                                */
 /*                                                                        */
@@ -571,11 +574,11 @@ GX_UBYTE *temp;
 /*                                                                        */
 /**************************************************************************/
 #if defined(GX_ENABLE_DEPRECATED_STRING_API)
-VOID _gx_system_private_string_list_get(GX_CONST GX_CHAR **input, GX_CONST GX_CHAR ***output, ULONG style)
+VOID _gx_system_private_string_list_get(GX_CONST GX_CHAR **input, GX_CONST GX_CHAR ***output, ULONG status)
 {
 GX_UBYTE *temp;
 
-    if (style & GX_STYLE_TEXT_COPY)
+    if (status & GX_STATUS_TEXT_COPIED)
     {
         /* If the string has been dynamically copied, then the first two bytes of
             the string buffer hold the buffer size. Skip those bytes and return

@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -72,7 +73,7 @@ UINT  _gx_text_button_event_process(GX_TEXT_BUTTON *button, GX_EVENT *event_ptr)
     switch (event_ptr -> gx_event_type)
     {
     case GX_EVENT_DELETE:
-        if ((button -> gx_widget_style & GX_STYLE_TEXT_COPY) && button -> gx_text_button_string.gx_string_ptr)
+        if (button -> gx_widget_status & GX_STATUS_TEXT_COPIED)
         {
             if (!_gx_system_memory_free)
             {
@@ -81,6 +82,7 @@ UINT  _gx_text_button_event_process(GX_TEXT_BUTTON *button, GX_EVENT *event_ptr)
             _gx_system_memory_free((void *)button -> gx_text_button_string.gx_string_ptr);
             button -> gx_text_button_string.gx_string_ptr = GX_NULL;
             button -> gx_text_button_string.gx_string_length = 0;
+            button -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
         }
 #if defined(GX_DYNAMIC_BIDI_TEXT_SUPPORT)
         if (button -> gx_text_button_bidi_resolved_text_info)

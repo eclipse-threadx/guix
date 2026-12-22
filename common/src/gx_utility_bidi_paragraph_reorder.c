@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -335,6 +336,8 @@ GX_BIDI_UNIT *unit;
 
         case GX_BIDI_CHARACTER_TYPE_RLI:
         case GX_BIDI_CHARACTER_TYPE_LRI:
+        case GX_BIDI_CHARACTER_TYPE_FSI:
+            /* Rule P2 skips the text of every isolate, FSI included. */
             isolate_count++;
             break;
 
@@ -399,6 +402,7 @@ INT                     overflow_embedding_count = 0;
 INT                     valid_isolate_count = 0;
 INT                     index = 0;
 INT                     end_index;
+INT                     depth;
 GX_UBYTE                level;
 ULONG                   type;
 GX_BIDI_UNIT           *unit;
@@ -490,15 +494,35 @@ GX_BIDI_UNIT           *unit;
         case GX_BIDI_CHARACTER_TYPE_FSI:
             if (type == GX_BIDI_CHARACTER_TYPE_FSI)
             {
+                /* Rule X5c: the FSI's text ends at its matching PDI (BD9), or at
+                   the end of the paragraph when it has none. */
+                depth = 0;
                 for (end_index = index + 1; end_index < context -> gx_bidi_context_unit_count; end_index++)
                 {
-                    if (context -> gx_bidi_context_unit_list[end_index].gx_bidi_unit_type == GX_BIDI_CHARACTER_TYPE_PDI)
+                    switch (context -> gx_bidi_context_unit_list[end_index].gx_bidi_unit_type)
+                    {
+                    case GX_BIDI_CHARACTER_TYPE_RLI:
+                    case GX_BIDI_CHARACTER_TYPE_LRI:
+                    case GX_BIDI_CHARACTER_TYPE_FSI:
+                        depth++;
+                        break;
+
+                    case GX_BIDI_CHARACTER_TYPE_PDI:
+                        depth--;
+                        break;
+                    }
+
+                    if (depth < 0)
                     {
                         break;
                     }
                 }
 
-                _gx_utility_bidi_block_level_determine(context, (UINT)index, (UINT)end_index, &level);
+                /* Last character of the FSI's text. */
+                end_index--;
+
+                /* Rule X5c: rules P2 and P3 over the text after the FSI. */
+                _gx_utility_bidi_block_level_determine(context, (UINT)(index + 1), (UINT)end_index, &level);
 
                 if (level == 1)
                 {
@@ -930,6 +954,16 @@ ULONG         last_character;
         level_run = level_run -> gx_bidi_level_run_next;
     }
 
+    if ((last_character == GX_BIDI_DIRECTION_FORMAT_RLI) ||
+        (last_character == GX_BIDI_DIRECTION_FORMAT_LRI) ||
+        (last_character == GX_BIDI_DIRECTION_FORMAT_FSI))
+    {
+        /* The sequence ends with an isolate initiator that has no matching PDI:
+           rule X10 compares with the paragraph embedding level, not with the
+           level of the next run. */
+        next_level = context -> gx_bidi_context_base_level;
+    }
+
     /* Determine sos. */
     higher_level = (pre_level > run_level) ? pre_level : run_level;
     isolate_run -> gx_bidi_isolate_run_sos = ((higher_level & 0x01) == 1) ? GX_BIDI_CHARACTER_TYPE_R : GX_BIDI_CHARACTER_TYPE_L;
@@ -1029,7 +1063,10 @@ GX_BIDI_UNIT        *unit;
             last_isolate_run_entry = isolate_run_entry;
         }
 
-        if (unit -> gx_bidi_unit_code == GX_BIDI_DIRECTION_FORMAT_PDI)
+        /* Only a PDI that matches an open isolate initiator closes it; a level
+           run that starts with an unmatched PDI starts its own sequence (BD13). */
+        if ((unit -> gx_bidi_unit_code == GX_BIDI_DIRECTION_FORMAT_PDI) &&
+            (isolate_initiator_count > 0))
         {
             isolate_initiator_count--;
         }
@@ -2272,6 +2309,7 @@ GX_BOOL       check_before;
 GX_BIDI_UNIT *unit;
 GX_BIDI_UNIT *pre_unit;
 USHORT        mirror;
+GX_UBYTE      pre_level;
 
     for (index = start_index; index <= end_index; index++)
     {
@@ -2342,6 +2380,25 @@ USHORT        mirror;
             }
         }
     }
+
+    /* Characters removed by rule X9 take the level of the preceding character,
+       or the paragraph embedding level at the start of the line (UAX #9 section
+       5.2, rule L1), so that they do not split a run that rule L2 reverses. */
+    pre_level = context -> gx_bidi_context_base_level;
+    unit = &context -> gx_bidi_context_unit_list[start_index];
+    for (index = start_index; index <= end_index; index++)
+    {
+        if (unit -> gx_bidi_unit_type == GX_BIDI_CHARACTER_TYPE_BN)
+        {
+            unit -> gx_bidi_unit_level = pre_level;
+        }
+        else
+        {
+            pre_level = unit -> gx_bidi_unit_level;
+        }
+        unit++;
+    }
+
     return GX_SUCCESS;
 }
 
@@ -2839,7 +2896,11 @@ GX_BIDI_CONTEXT context;
         {
             *processed_size = context.gx_bidi_context_processced_size;
         }
+    }
 
+    /* Release the paragraph's buffer whether or not a later stage failed. */
+    if (context.gx_bidi_context_buffer)
+    {
         _gx_system_memory_free(context.gx_bidi_context_buffer);
     }
 

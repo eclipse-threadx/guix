@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -100,7 +101,7 @@ UINT               status = GX_SUCCESS;
 #if defined(GX_ENABLE_DEPRECATED_STRING_API)
         if (wheel -> gx_string_scroll_wheel_string_list_deprecated)
         {
-            _gx_system_private_string_list_get(wheel -> gx_string_scroll_wheel_string_list_deprecated, &string_list_deprecated, wheel -> gx_widget_style);
+            _gx_system_private_string_list_get(wheel -> gx_string_scroll_wheel_string_list_deprecated, &string_list_deprecated, wheel -> gx_widget_status);
             string -> gx_string_ptr = string_list_deprecated[row];
 
             status = _gx_utility_string_length_check(string -> gx_string_ptr, &string -> gx_string_length, GX_MAX_STRING_LENGTH);

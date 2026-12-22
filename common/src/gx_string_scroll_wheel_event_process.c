@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -69,7 +70,7 @@ UINT _gx_string_scroll_wheel_event_process(GX_STRING_SCROLL_WHEEL *wheel, GX_EVE
     switch (event_ptr -> gx_event_type)
     {
     case GX_EVENT_DELETE:
-        if (wheel -> gx_widget_style & GX_STYLE_TEXT_COPY)
+        if (wheel -> gx_widget_status & GX_STATUS_TEXT_COPIED)
         {
             if (wheel -> gx_string_scroll_wheel_string_list)
             {
@@ -93,6 +94,7 @@ UINT _gx_string_scroll_wheel_event_process(GX_STRING_SCROLL_WHEEL *wheel, GX_EVE
             }
 #endif
             wheel -> gx_string_scroll_wheel_string_list_buffer_size = 0;
+            wheel -> gx_widget_status &= ~GX_STATUS_TEXT_COPIED;
         }
         break;
 

@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -172,12 +173,13 @@ INT       putstride;
             putmask = 0xf0;
         }
         glyph_data = glyph_row;
-        alpha = *(glyph_data);
         mask = init_mask;
         num_bits = pixel_in_first_byte;
         put = line_start;
         for (i = 0; i < num_bytes; i++)
         {
+            /* Read a byte of the row only when its pixels are drawn. */
+            alpha = *(glyph_data++);
             if ((i == (num_bytes - 1)) && (num_bytes > 1))
             {
                 num_bits = pixel_in_last_byte;
@@ -215,8 +217,6 @@ INT       putstride;
             default:
                 WRITE_PIXEL;
             }
-            glyph_data++;
-            alpha = *(glyph_data);
             num_bits = 8;
             mask = 0x80;
         }

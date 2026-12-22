@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -196,11 +197,12 @@ VOID     (*blend_func)(GX_DRAW_CONTEXT *, INT, INT, GX_COLOR, GX_UBYTE);
         {
             xval = rotated_draw_left;
             glyph_data = glyph_row;
-            alpha = *(glyph_data);
             mask = init_mask;
             num_bits = pixel_in_first_byte;
             for (i = 0; i < num_bytes; i++)
             {
+                /* Read a byte of the row only when its pixels are drawn. */
+                alpha = *(glyph_data++);
                 if ((i == (num_bytes - 1)) && (num_bytes > 1))
                 {
                     num_bits = pixel_in_last_byte;
@@ -236,8 +238,6 @@ VOID     (*blend_func)(GX_DRAW_CONTEXT *, INT, INT, GX_COLOR, GX_UBYTE);
                     xval++;
                     break;
                 }
-                glyph_data++;
-                alpha = *(glyph_data);
                 num_bits = 8;
                 mask = 0x80;
             }
@@ -252,12 +252,13 @@ VOID     (*blend_func)(GX_DRAW_CONTEXT *, INT, INT, GX_COLOR, GX_UBYTE);
         for (row = 0; row < y_height; row++)
         {
             glyph_data = glyph_row;
-            alpha = *(glyph_data);
             mask = init_mask;
             num_bits = pixel_in_first_byte;
             put = line_start;
             for (i = 0; i < num_bytes; i++)
             {
+                /* Read a byte of the row only when its pixels are drawn. */
+                alpha = *(glyph_data++);
                 if ((i == (num_bytes - 1)) && (num_bytes > 1))
                 {
                     num_bits = pixel_in_last_byte;
@@ -293,8 +294,6 @@ VOID     (*blend_func)(GX_DRAW_CONTEXT *, INT, INT, GX_COLOR, GX_UBYTE);
                     put++;
                     break;
                 }
-                glyph_data++;
-                alpha = *(glyph_data);
                 num_bits = 8;
                 mask = 0x80;
             }

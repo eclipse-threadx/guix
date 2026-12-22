@@ -239,7 +239,7 @@ UINT                        bidi_text_line_index = 0;
         }
         else
         {
-            _gx_system_private_string_get(&text_view -> gx_multi_line_text_view_text, &string, text_view -> gx_widget_style);
+            _gx_system_private_string_get(&text_view -> gx_multi_line_text_view_text, &string, text_view -> gx_widget_status);
         }
 
         y_pos += (INT)(first_visible_line * line_height);

@@ -329,6 +329,7 @@ set(all_widgets_REG_TESTS
     guix_single_line_text_input_buffer_clear
     guix_single_line_text_input_create
     guix_single_line_text_input_fill_color_set
+    guix_single_line_text_input_no_canvas_no_output
     guix_single_line_text_input_property_24xrgb
     guix_single_line_text_input_text_color_set
     guix_single_line_text_input_text_select
@@ -434,6 +435,7 @@ set(all_widgets_REG_TESTS
     guix_context_string_get_no_output
     guix_display_language_table_get_no_output
     guix_string_scroll_wheel_create_no_output
+    guix_scroll_wheel_create_parent_no_output
     guix_string_scroll_wheel_event_process_no_output
     guix_string_scroll_wheel_string_list_set_no_output
     guix_system_canvas_refresh
@@ -442,6 +444,8 @@ set(all_widgets_REG_TESTS
     guix_system_view_fold_no_output
     guix_system_thread_entry_no_output
     guix_system_event_dispatch_no_output
+    guix_input_capture_outside_root_no_output
+    guix_canvas_aligned_text_draw_no_font_no_output
     guix_system_event_fold_no_output
     guix_system_event_fold_pen_drag_no_output
     guix_system_event_remove_no_output
@@ -740,7 +744,8 @@ set(all_widgets_24xrgb_rotated_ccw_REG_TESTS
     guix_all_widgets_24xrgb_rotated_ccw_rotate_screen
     guix_all_widgets_24xrgb_rotated_ccw_shapes_screen
     guix_all_widgets_24xrgb_rotated_ccw_vertical_list
-    guix_all_widgets_24xrgb_rotated_ccw)
+    guix_all_widgets_24xrgb_rotated_ccw
+    guix_32bpp_rotated_pixelmap_blend_no_output)
 
 set(all_widgets_24xrgb_rotated_ccw_binary_FILE_LIST
     all_widgets_24xrgb_rotated_ccw_binary_specifications.c
@@ -1152,7 +1157,9 @@ set(all_widgets_4bpp_REG_TESTS
     guix_utility_4bpp_pixelmap_resize
     guix_utility_4bpp_pixelmap_rotate
     guix_image_reader_colorspace_convert_4bpp
-    guix_all_widgets_4bpp_sprite)
+    guix_all_widgets_4bpp_sprite
+    guix_4bpp_pixelmap_clip_no_output
+    guix_4bpp_pixelmap_rotate_bounds_no_output)
 
 set(all_widgets_8bpp_FILE_LIST
     all_widgets_8bpp_resources.c all_widgets_8bpp_specifications.c
@@ -1213,7 +1220,8 @@ set(binres_theme_static_language_REG_TESTS guix_binres_theme_static_language)
 set(drop_list_FILE_LIST
     demo_guix_drop_list.c guix_drop_list_resources.c guix_drop_list_specifications.c)
 
-set(drop_list_REG_TESTS guix_drop_list)
+set(drop_list_REG_TESTS guix_drop_list guix_drop_list_empty_callback_no_output
+                        guix_widget_draw_state_no_output)
 
 set(canvas_text_view_FILE_LIST
     demo_guix_canvas_text_view.c canvas_text_view_resources.c
@@ -1276,7 +1284,8 @@ set(glyph_draw_8bpp_screen_text_colors_16_FILE_LIST
     glyph_draw_8bpp_screen_text_colors_16_resources.c
     glyph_draw_8bpp_screen_text_colors_16_specifications.c)
 set(glyph_draw_8bpp_screen_text_colors_16_REG_TESTS
-    guix_glyph_draw_8bpp_screen_aa_text_colors_16)
+    guix_glyph_draw_8bpp_screen_aa_text_colors_16
+    guix_8bit_palette_rotated_aa_text_colors_16_no_output)
 
 set(glyph_draw_multi_lang_16bpp_FILE_LIST
     demo_glyph_draw_multi_lang_16bpp.c glyph_draw_multi_lang_16bpp_resources.c
@@ -1286,7 +1295,8 @@ set(glyph_draw_multi_lang_16bpp_REG_TESTS guix_glyph_draw_multi_lang_16bpp)
 set(glyph_draw_multi_lang_32bpp_FILE_LIST
     demo_glyph_draw_multi_lang_32bpp.c glyph_draw_multi_lang_32bpp_resources.c
     glyph_draw_multi_lang_32bpp_specifications.c)
-set(glyph_draw_multi_lang_32bpp_REG_TESTS guix_glyph_draw_multi_lang_32bpp)
+set(glyph_draw_multi_lang_32bpp_REG_TESTS guix_glyph_draw_multi_lang_32bpp
+                                           guix_glyph_1bit_draw_bounds_no_output)
 
 set(glyph_draw_multi_lang_8bpp_FILE_LIST
     demo_glyph_draw_multi_lang_8bpp.c glyph_draw_multi_lang_8bpp_resources.c
@@ -1366,8 +1376,11 @@ set(kerning_glyph_draw_32bpp_screen_FILE_LIST
 
 set(kerning_glyph_draw_32bpp_screen_REG_TESTS
     guix_kerning_glyph_draw_32bpp_screen
+    guix_kerning_font_pages_no_output
+    guix_kerning_glyph_draw_paths_no_output
     guix_kerning_glyph_draw_32bpp_screen_binary_source
-    guix_binres_font_glyph_range_kerning_no_output)
+    guix_binres_font_glyph_range_kerning_no_output
+    guix_binres_kerning_glyph_bounds_no_output)
 
 set(kerning_glyph_in_string_table_FILE_LIST
     demo_kerning_glyph_in_string_table.c
@@ -1522,7 +1535,8 @@ set(multi_themes_16bpp_REG_TESTS
     guix_multi_themes_16bpp guix_binres_language_info_get_no_output
     guix_binres_language_table_load guix_binres_language_table_load_use_old_api
     guix_binres_theme_load guix_binres_theme_id_bound_no_output
-    guix_binres_font_glyph_range_no_output guix_binres_ext_api_no_output)
+    guix_binres_font_glyph_range_no_output guix_binres_ext_api_no_output
+    guix_malformed_resource_no_output)
 
 set(multi_themes_16bpp_synergy_FILE_LIST
     demo_guix_multi_themes_16bpp_synergy.c
@@ -1554,6 +1568,12 @@ set(pixelmap_16bpp_FILE_LIST
     demo_guix_pixelmap_16bpp.c pixelmap_16bpp_resources.c
     pixelmap_16bpp_specifications.c)
 set(pixelmap_16bpp_REG_TESTS guix_pixelmap_565rgb)
+# The cursor is compiled only with GX_MOUSE_SUPPORT; this demo is also built
+# in configurations without it.
+if("-DGX_MOUSE_SUPPORT" IN_LIST ${CMAKE_BUILD_TYPE})
+  list(APPEND pixelmap_16bpp_REG_TESTS
+       guix_mouse_cursor_565rgb_no_output)
+endif()
 
 set(pixelmap_8bpp_FILE_LIST demo_guix_pixelmap_8bpp.c pixelmap_8bpp_resources.c
                             pixelmap_8bpp_specifications.c)
@@ -1576,6 +1596,17 @@ set(pixelmap_32bpp_FILE_LIST
     demo_guix_pixelmap_32bpp.c pixelmap_32bpp_resources.c
     pixelmap_32bpp_specifications.c)
 set(pixelmap_32bpp_REG_TESTS guix_pixelmap_24xrgb)
+# The cursor is compiled only with GX_MOUSE_SUPPORT; this demo is also built
+# in configurations without it.
+if("-DGX_MOUSE_SUPPORT" IN_LIST ${CMAKE_BUILD_TYPE})
+  list(APPEND pixelmap_32bpp_REG_TESTS
+       guix_mouse_cursor_24xrgb_no_output
+       guix_gxe_canvas_mouse_no_output
+       guix_mouse_cursor_rotated_display_no_output
+       guix_mouse_cursor_narrow_canvas_no_output
+       guix_mouse_cursor_max_resolution_no_output
+       guix_mouse_cursor_1_4_8bpp_no_output)
+endif()
 
 set(pixelmaps_32bpp_FILE_LIST
     demo_guix_pixelmaps_32bpp.c pixelmaps_32bpp_resources.c
@@ -1720,7 +1751,8 @@ set(standalone_binres_load_extended_unicode_32bpp_FILE_LIST
 
 set(standalone_binres_load_extended_unicode_32bpp_REG_TESTS
     guix_standalone_binres_load_extended_unicode_32bpp
-    guix_binres_font_glyph_range_ex_unicode_no_output)
+    guix_binres_font_glyph_range_ex_unicode_no_output
+    guix_binres_glyph_code_bound_ex_unicode_no_output)
     
 set(all_widgets_synergy_565rgb_FILE_LIST
     demo_guix_all_widgets_synergy_565rgb.c
@@ -1768,7 +1800,8 @@ set(synergy_glyph_draw_16bpp_REG_TESTS guix_synergy_glyph_draw_16bpp
 set(synergy_glyph_draw_32bpp_FILE_LIST
     demo_synergy_glyph_draw_32bpp.c synergy_glyph_draw_32bpp_screen_resources.c
     synergy_glyph_draw_32bpp_screen_specifications.c)
-set(synergy_glyph_draw_32bpp_REG_TESTS guix_synergy_glyph_draw_32bpp)
+set(synergy_glyph_draw_32bpp_REG_TESTS guix_synergy_glyph_draw_32bpp
+    guix_text_draw_nul_in_length_no_output)
 
 set(screen_drag_animation_FILE_LIST
     demo_screen_drag_animation.c screen_drag_animation_resources.c
@@ -1880,14 +1913,18 @@ set(vertical_list_32bpp_REG_TESTS
     guix_vertical_list_drag
     guix_vertical_list_event_process
     guix_vertical_list_wrap
-    guix_vertical_list_wrap_1)
+    guix_vertical_list_wrap_1
+    guix_list_rows_set_failure_no_output
+    guix_list_widget_state_no_output)
 
 set(widgets_with_private_string_FILE_LIST
     demo_guix_widgets_with_private_string.c
     widgets_with_private_string_resources.c
     widgets_with_private_string_specifications.c)
 set(widgets_with_private_string_REG_TESTS guix_widgets_with_private_string
-                                          guix_private_string_delete_no_output)
+                                          guix_private_string_delete_no_output
+                                          guix_text_copy_ownership_no_output
+                                          guix_text_id_set_without_free_no_output)
 
 set(system_screen_stack_FILE_LIST
     demo_guix_system_screen_stack.c system_screen_stack_resources.c
@@ -1905,7 +1942,16 @@ set(bidi_text_draw_32bpp_FILE_LIST
     bidi_text_draw_32bpp_specifications.c bidi_character_test.c)
 
 set(bidi_text_draw_32bpp_REG_TESTS guix_bidi_text_draw_32bpp
-                                   guix_dynamic_bidi_screen)
+                                   guix_system_bidi_text_root_without_canvas_no_output
+                                   guix_dynamic_bidi_screen
+                                   guix_dynamic_bidi_api_error_checking_no_output
+                                   guix_display_language_direction_table_set_no_output
+                                   guix_bidi_paragraph_reorder_memory_failure_no_output
+                                   guix_bidi_paragraph_reorder_rules_no_output
+                                   guix_bidi_ordering_rules_no_output
+                                   guix_bidi_arabic_forms_no_output
+                                   guix_text_scroll_wheel_row_count_no_output
+                                   guix_bidi_prompt_resolved_text_no_output)
 
 set(bidi_text_line_break_runtime_FILE_LIST
     demo_guix_bidi_text_line_break_runtime.c
@@ -1942,13 +1988,16 @@ set(all_widgets_defined_5_4_0_compatibility_FILE_LIST
     sprite_screen.c)
 
 set(all_widgets_defined_5_4_0_compatibility_REG_TESTS
-    guix_all_widgets_defined_5_4_0_compatibility)
+    guix_all_widgets_defined_5_4_0_compatibility
+    guix_system_pen_configure_5_4_0_no_output
+    guix_utility_math_5_4_0_no_output)
 
 set(synergy_text_rotation_FILE_LIST
     demo_synergy_text_rotation.c synergy_text_rotation_resources.c
     synergy_text_rotation_specifications.c)
 
-set(synergy_text_rotation_REG_TESTS guix_synergy_text_rotation)
+set(synergy_text_rotation_REG_TESTS guix_synergy_text_rotation
+    guix_utility_string_to_alphamap_formats_no_output)
 
 set(template_FILE_LIST demo_guix_template.c template_resources.c
                        template_specifications.c)
@@ -2063,7 +2112,9 @@ set(thai_glyph_shaping_runtime_FILE_LIST
     demo_thai_glyph_shaping_runtime.c thai_glyph_shaping_runtime_resources.c
     thai_glyph_shaping_runtime_specifications.c)
 
-set(thai_glyph_shaping_runtime_REG_TESTS guix_thai_glyph_shaping_runtime)
+set(thai_glyph_shaping_runtime_REG_TESTS guix_thai_glyph_shaping_runtime
+    guix_thai_glyph_shaping_compressed_font_no_output
+    guix_thai_glyph_shaping_rules_no_output)
 
 set(partial_frame_buffer_16bpp_FILE_LIST
     demo_guix_partial_frame_buffer_16bpp.c
@@ -2084,7 +2135,10 @@ set(partial_frame_buffer_16bpp_REG_TESTS
     guix_partial_frame_buffer_16bpp_rotate_screen
     guix_partial_frame_buffer_16bpp_line_draw
     guix_partial_frame_buffer_16bpp_vertical_list
-    guix_partial_frame_buffer_16bpp)
+    guix_partial_frame_buffer_16bpp
+    guix_partial_frame_buffer_16bpp_canvas_ops_no_output
+    guix_partial_frame_buffer_16bpp_memory_redefine_no_output
+    guix_partial_frame_buffer_16bpp_transparent_refresh_no_output)
 
 set(demo_guix_calculator_FILE_LIST
     demo_guix_calculator.c evaluate.c guix_calculator_resources.c
@@ -2170,7 +2224,11 @@ set(demo_guix_simple_FILE_LIST
 
 set(demo_guix_sprite_FILE_LIST demo_guix_sprite.c guix_sprite_resources.c
                      guix_sprite_specifications.c)
-set(demo_guix_sprite_REG_TESTS guix_sprite_24xrgb)
+# Registered with an example because the build that disables the deprecated
+# string API builds only the examples.
+set(demo_guix_sprite_REG_TESTS guix_sprite_24xrgb
+                               guix_display_active_language_set_null_table_no_output
+                               guix_string_scroll_wheel_text_no_output)
 
 set(demo_guix_thermostat_FILE_LIST demo_guix_thermostat.c guix_thermostat_resources.c
                          guix_thermostat_specifications.c)

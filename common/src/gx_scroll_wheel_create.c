@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -27,6 +28,7 @@
 #include "gx_api.h"
 #include "gx_window.h"
 #include "gx_scroll_wheel.h"
+#include "gx_widget.h"
 
 /**************************************************************************/
 /*                                                                        */
@@ -72,9 +74,6 @@ UINT _gx_scroll_wheel_create(GX_SCROLL_WHEEL *wheel, GX_CONST GX_CHAR *name,
                              GX_WIDGET *parent, INT total_rows,
                              ULONG style, USHORT Id, GX_CONST GX_RECTANGLE *size)
 {
-
-    GX_PARAMETER_NOT_USED(parent);
-
     _gx_window_create((GX_WINDOW *)wheel, name, GX_NULL, style, Id, size);
 
     wheel -> gx_widget_type = GX_TYPE_SCROLL_WHEEL;
@@ -97,6 +96,12 @@ UINT _gx_scroll_wheel_create(GX_SCROLL_WHEEL *wheel, GX_CONST GX_CHAR *name,
     wheel -> gx_widget_event_process_function = (UINT (*)(GX_WIDGET *, GX_EVENT *))_gx_scroll_wheel_event_process;
     wheel -> gx_scroll_wheel_scroll = _gx_scroll_wheel_scroll;
     wheel -> gx_scroll_wheel_wrap_style_check = _gx_scroll_wheel_wrap_style_check;
+
+    /* Determine if a parent widget was provided.  */
+    if (parent)
+    {
+        _gx_widget_link(parent, (GX_WIDGET *)wheel);
+    }
 
     return(GX_SUCCESS);
 }

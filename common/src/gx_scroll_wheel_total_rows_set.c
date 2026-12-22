@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -63,6 +64,23 @@
 /**************************************************************************/
 UINT _gx_scroll_wheel_total_rows_set(GX_SCROLL_WHEEL *wheel, INT total_rows)
 {
+#if defined(GX_DYNAMIC_BIDI_TEXT_SUPPORT)
+UINT status;
+
+    if ((wheel -> gx_widget_type == GX_TYPE_TEXT_SCROLL_WHEEL) ||
+        (wheel -> gx_widget_type == GX_TYPE_STRING_SCROLL_WHEEL) ||
+        (wheel -> gx_widget_type == GX_TYPE_NUMERIC_SCROLL_WHEEL))
+    {
+        /* The resolved bidi text has one entry per row: delete it before the row count changes. */
+        status = _gx_text_scroll_wheel_dynamic_bidi_text_delete((GX_TEXT_SCROLL_WHEEL *)wheel);
+
+        if (status != GX_SUCCESS)
+        {
+            return status;
+        }
+    }
+#endif
+
     wheel -> gx_scroll_wheel_total_rows = total_rows;
 
     if (wheel -> gx_scroll_wheel_selected_row > total_rows - 1)
