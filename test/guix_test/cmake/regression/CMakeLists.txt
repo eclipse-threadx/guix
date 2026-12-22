@@ -458,6 +458,7 @@ set(all_widgets_REG_TESTS
     guix_system_private_string_list_copy
     guix_system_private_string_delete_no_output
     guix_system_timer_update_no_output
+    guix_system_timer_stop_no_output
     guix_system_screen_stack_no_output
     guix_system_string_width_get_no_output
     guix_system_version_string_get_no_output
