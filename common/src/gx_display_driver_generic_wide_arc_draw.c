@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -449,8 +450,12 @@ VOID          (*line_draw)(GX_DRAW_CONTEXT *context, INT x1, INT x2, INT ypos, I
                 pLineEnds[Index + 1] = clip -> gx_rectangle_right;
             }
 
-            line_draw(context, pLineEnds[Index], pLineEnds[Index + 1], cury, 1,
-                      brush -> gx_brush_line_color);
+            /* Clamping reverses a span that lies outside the clip rectangle. */
+            if (pLineEnds[Index] <= pLineEnds[Index + 1])
+            {
+                line_draw(context, pLineEnds[Index], pLineEnds[Index + 1], cury, 1,
+                          brush -> gx_brush_line_color);
+            }
         }
 
         Index += 2;
