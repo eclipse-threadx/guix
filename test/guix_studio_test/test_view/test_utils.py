@@ -562,6 +562,9 @@ def output_test_header(header_notes):
     test_log_stream.truncate(0)
     test_log_stream.seek(0)
 
+    # The group's log is written only when it completes; name it on stdout now.
+    print("Starting %s" %header_notes.splitlines()[0].strip("* "), flush=True)
+
     logging.info("*******************************************************")
     logging.info(header_notes)
     logging.info("*                                                     *")    

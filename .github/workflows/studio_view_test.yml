@@ -54,7 +54,10 @@ jobs:
     - name: Install
       run: scripts\install_studio_view.cmd
 
+    # A normal run takes about 85 minutes. Without a limit, a test that stops
+    # making progress holds the job until GitHub cancels it at 6 hours.
     - name: Test
+      timeout-minutes: 150
       run: scripts\test_studio_view.cmd
     
     - name: Publish Test Results
