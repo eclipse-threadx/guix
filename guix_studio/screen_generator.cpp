@@ -3400,7 +3400,15 @@ void screen_generator::PrototypeCallbacks(widget_info *info)
                 }
                 break;
             case GX_TYPE_STRING_SCROLL_WHEEL:
-                out.Format(_T("GX_CONST GX_CHAR *%s(GX_STRING_SCROLL_WHEEL *wheel, INT row);\n"), info->callback_func);
+                if (project_lib_version() >= GX_VERSION_STRING_LENGTH_FIX)
+                {
+                    out.Format(_T("UINT %s(GX_STRING_SCROLL_WHEEL *wheel, INT row, GX_STRING *string);\n"), info->callback_func);
+                }
+                else
+                {
+                    out.Format(_T("GX_CONST GX_CHAR *%s(GX_STRING_SCROLL_WHEEL *wheel, INT row);\n"), info->callback_func);
+                }
+
                 if (!IsItemInArray<CString>(name_list, out))
                 {
                     FileWrite(out);
@@ -3426,7 +3434,7 @@ void screen_generator::PrototypeCallbacks(widget_info *info)
                 break;
 
             case GX_TYPE_GENERIC_SCROLL_WHEEL:
-                out.Format(_T("VOID %s(GX_GENERIC_SCROLL_WHEEL *wheel, GX_WIDGET *widget, INT);\n"), info->callback_func);
+                out.Format(_T("VOID %s(GX_GENERIC_SCROLL_WHEEL *wheel, GX_WIDGET *widget, INT index);\n"), info->callback_func);
 
                 if (!IsItemInArray<CString>(name_list, out))
                 {

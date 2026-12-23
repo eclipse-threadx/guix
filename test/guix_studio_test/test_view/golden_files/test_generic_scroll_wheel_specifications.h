@@ -143,7 +143,7 @@ extern MAIN_SCREEN_CONTROL_BLOCK main_screen;
 
 /* Declare event process functions, draw functions, and callback functions     */
 
-VOID generic_scroll_callback(GX_GENERIC_SCROLL_WHEEL *wheel, GX_WIDGET *widget, INT);
+VOID generic_scroll_callback(GX_GENERIC_SCROLL_WHEEL *wheel, GX_WIDGET *widget, INT index);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 
