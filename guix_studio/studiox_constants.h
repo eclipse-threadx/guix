@@ -114,6 +114,8 @@ enum TARGET_TOOLS {
 
 #define GX_VERSION_RADIAL_SLIDER_NEEDLE_OFFSET_CHANGE 60110
 
+#define GX_VERSION_DISPLAY_CONFIGURE_STATUS 60503 // gx_studio_display_configure checks its indexes and returns the first failing status
+
 // Define GUIX Studio versions.
 #define STUDIO_VERSION_USE_INTERNAL_SYSTEM_PNG_DATA 6010501  // Support using internally linked system png data.
 
