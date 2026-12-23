@@ -169,7 +169,8 @@ set(OTHER_DEMOS
     progress_bar
     two_displays
     bidi_text_line_break_static
-    generic_scroll_wheel)
+    generic_scroll_wheel
+    display_configure_status)
 set(MOUSE_SUPPORT_DEMOS all_widgets_1bpp all_widgets_4bpp all_widgets_8bpp
                         pixelmap_16bpp pixelmap_32bpp)
 set(FONT_KERNING_SUPPORT_DEMOS kerning_glyph_draw_32bpp_screen
@@ -1538,6 +1539,12 @@ set(multi_themes_16bpp_REG_TESTS
     guix_binres_theme_load guix_binres_theme_id_bound_no_output
     guix_binres_font_glyph_range_no_output guix_binres_ext_api_no_output
     guix_malformed_resource_no_output)
+
+set(display_configure_status_FILE_LIST
+    demo_guix_display_configure_status.c display_configure_status_resources.c
+    display_configure_status_specifications.c)
+set(display_configure_status_REG_TESTS
+    guix_studio_display_configure_status_no_output)
 
 set(multi_themes_16bpp_synergy_FILE_LIST
     demo_guix_multi_themes_16bpp_synergy.c

@@ -741,6 +741,137 @@ void screen_generator::WriteDisplayConfigure()
 }
 
 ///////////////////////////////////////////////////////////////////////////////
+/* Write gx_studio_display_configure for projects that target GUIX 6.5.3 or later.
+   It rejects out-of-range indexes and returns the first status that is not GX_SUCCESS. */
+void screen_generator::WriteDisplayConfigureWithStatus()
+{
+    CString out;
+
+    FileWrite(CString("\nUINT gx_studio_display_configure(USHORT display, UINT (*driver)(GX_DISPLAY *),\n"
+        "    GX_UBYTE language, USHORT theme, GX_WINDOW_ROOT **return_root)\n"
+        "{\n"
+        "    GX_CONST GX_THEME *theme_ptr = GX_NULL;\n"
+        "    GX_RECTANGLE size;\n"
+        "    GX_STUDIO_DISPLAY_INFO *display_info = GX_NULL;\n"
+        "    UINT status = GX_INVALID_VALUE;\n"));
+
+    WriteComment("Check the display, theme and language indexes.");
+
+    out.Format(_T("    if (display < %d)\n")
+        _T("    {\n")
+        _T("        display_info = &%s_display_table[display];\n")
+        _T("        if (((display_info->theme_table == GX_NULL) || (theme < display_info->theme_table_size)) &&\n")
+        _T("            ((display_info->language_table == GX_NULL) || (language < display_info->language_table_size)))\n")
+        _T("        {\n")
+        _T("            status = GX_SUCCESS;\n")
+        _T("        }\n")
+        _T("    }\n"),
+        m_project->mHeader.num_displays, m_project->mHeader.project_name);
+    FileWrite(out);
+
+    WriteComment("Create the requested display.");
+
+    FileWrite(CString("    if (status == GX_SUCCESS)\n"
+        "    {\n"
+        "        status = gx_display_create(display_info->display,\n"
+        "                                   display_info->name,\n"
+        "                                   driver,\n"
+        "                                   (GX_VALUE) display_info->x_resolution,\n"
+        "                                   (GX_VALUE) display_info->y_resolution);\n"
+        "    }\n"));
+
+    WriteComment("Install the requested theme.");
+
+    FileWrite(CString("    if ((status == GX_SUCCESS) && (display_info->theme_table != GX_NULL))\n"
+        "    {\n"
+        "        theme_ptr = display_info->theme_table[theme];\n"
+        "    }\n"
+        "    if (theme_ptr != GX_NULL)\n"
+        "    {\n"
+        "        status = gx_display_color_table_set(display_info->display, theme_ptr->theme_color_table, theme_ptr->theme_color_table_size);\n"
+        "\n"
+        "/* Install the color palette if required. */\n"
+        "\n"
+        "        if ((status == GX_SUCCESS) && (display_info->display->gx_display_driver_palette_set != GX_NULL) &&\n"
+        "            (theme_ptr->theme_palette != GX_NULL))\n"
+        "        {\n"
+        "            display_info->display->gx_display_driver_palette_set(display_info->display, theme_ptr->theme_palette, theme_ptr->theme_palette_size);\n"
+        "        }\n"
+        "        if (status == GX_SUCCESS)\n"
+        "        {\n"
+        "            status = gx_display_font_table_set(display_info->display, theme_ptr->theme_font_table, theme_ptr->theme_font_table_size);\n"
+        "        }\n"
+        "        if (status == GX_SUCCESS)\n"
+        "        {\n"
+        "            status = gx_display_pixelmap_table_set(display_info->display, theme_ptr->theme_pixelmap_table, theme_ptr->theme_pixelmap_table_size);\n"
+        "        }\n"
+        "        if (status == GX_SUCCESS)\n"
+        "        {\n"
+        "            status = gx_system_scroll_appearance_set(theme_ptr->theme_vertical_scroll_style, (GX_SCROLLBAR_APPEARANCE *) &theme_ptr->theme_vertical_scrollbar_appearance);\n"
+        "        }\n"
+        "        if (status == GX_SUCCESS)\n"
+        "        {\n"
+        "            status = gx_system_scroll_appearance_set(theme_ptr->theme_horizontal_scroll_style, (GX_SCROLLBAR_APPEARANCE *) &theme_ptr->theme_horizontal_scrollbar_appearance);\n"
+        "        }\n"
+        "    }\n"));
+
+    WriteComment("Install the language table.");
+
+    FileWrite(CString("    if ((status == GX_SUCCESS) && (display_info->language_table != GX_NULL))\n"
+        "    {\n"
+        "        status = gx_display_language_table_set_ext(display_info->display, display_info->language_table, (GX_UBYTE) display_info->language_table_size, display_info->string_table_size);\n"
+        "        if (status == GX_SUCCESS)\n"
+        "        {\n"
+        "            status = gx_display_active_language_set(display_info->display, language);\n"
+        "        }\n"
+        "    }\n"));
+
+    if (string_table::TestGenerateLanguageDirectionTable())
+    {
+        WriteComment("Install the language direction table.");
+
+        FileWrite(CString("    if ((status == GX_SUCCESS) && (display_info->language_direction_table != GX_NULL))\n"
+            "    {\n"
+            "        status = gx_display_language_direction_table_set(display_info->display, display_info->language_direction_table, (GX_UBYTE) display_info->language_table_size);\n"
+            "    }\n"));
+    }
+
+    WriteComment("Set the screen rotation angle and create the canvas for this display.");
+
+    FileWrite(CString("    if (status == GX_SUCCESS)\n"
+        "    {\n"
+        "        display_info->display->gx_display_rotation_angle = display_info->rotation_angle;\n"
+        "        status = gx_canvas_create(display_info->canvas,\n"
+        "                                  display_info->canvas_name,\n"
+        "                                  display_info->display,\n"
+        "                                  GX_CANVAS_MANAGED | GX_CANVAS_VISIBLE,\n"
+        "                                  display_info->x_resolution,\n"
+        "                                  display_info->y_resolution,\n"
+        "                                  display_info->canvas_memory,\n"
+        "                                  display_info->canvas_memory_size);\n"
+        "    }\n"));
+
+    WriteComment("Create the root window for this canvas.");
+
+    FileWrite(CString("    if (status == GX_SUCCESS)\n"
+        "    {\n"
+        "        gx_utility_rectangle_define(&size,\n"
+        "                                    0, 0,\n"
+        "                                    (GX_VALUE) (display_info->x_resolution - 1),\n"
+        "                                    (GX_VALUE) (display_info->y_resolution - 1));\n"
+        "        status = gx_window_root_create(display_info->root_window,\n"
+        "                                       display_info->name,\n"
+        "                                       display_info->canvas, GX_STYLE_NONE, 0, &size);\n"
+        "    }\n"
+        "    if ((status == GX_SUCCESS) && (return_root != GX_NULL))\n"
+        "    {\n"
+        "        *return_root = display_info->root_window;\n"
+        "    }\n"
+        "    return status;\n"
+        "}\n"));
+}
+
+///////////////////////////////////////////////////////////////////////////////
 BOOL screen_generator::CheckDependencies(widget_info *info, BOOL top_level) const
 {
     CString upper_name;
@@ -962,7 +1093,14 @@ void screen_generator::DeclareDisplayControlBlock()
 /* Display table and setup define. */
 void screen_generator::GenerateDisplayConfigBlock()
 {
-    WriteDisplayConfigure();
+    if (project_lib_version() >= GX_VERSION_DISPLAY_CONFIGURE_STATUS)
+    {
+        WriteDisplayConfigureWithStatus();
+    }
+    else
+    {
+        WriteDisplayConfigure();
+    }
 
     if (IsCpuWithDave2D(m_project) && m_project->mHeader.guix_version >= 50300)
     {

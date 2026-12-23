@@ -126,6 +126,7 @@ class screen_generator : public studio_source_writer {
 
         void WriteCreateFromResourceFunctions();
         void WriteDisplayConfigure();
+        void WriteDisplayConfigureWithStatus();
 
         // functions specifically for Synergy targets:
         void WriteDave2D8bppPaletteSetup();
