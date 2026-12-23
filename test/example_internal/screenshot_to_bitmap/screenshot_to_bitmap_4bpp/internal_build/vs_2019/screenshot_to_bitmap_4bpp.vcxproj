@@ -26,11 +26,6 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <Library Include="..\..\fx.lib" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\..\fx_api.h" />
-    <ClInclude Include="..\..\fx_port.h" />
     <ClInclude Include="..\..\screenshot_to_bitmap_4bpp_resources.h" />
     <ClInclude Include="..\..\screenshot_to_bitmap_4bpp_specifications.h" />
   </ItemGroup>
@@ -98,7 +93,7 @@
       </PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>FX_FAULT_TOLERANT_MINIMAL_CLUSTER=2048;WIN32;_DEBUG;_LIB;FX_UPDATE_FILE_SIZE_ON_ALLOCATE;FX_ENABLE_FAULT_TOLERANT;FX_ENABLE_EXFAT;FX_FAULT_TOLERANT;FX_FAULT_TOLERANT_DATA;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>..\;..\..\..\..\..\..\common\inc;..\..\..\..\..\..\ports\win32\lib\vs_2019;..\..\..\..\..\..\ports\win32\inc</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <TreatWarningAsError>false</TreatWarningAsError>
@@ -107,7 +102,7 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>../../;../../../../../../ports/win32/lib/vs_2019;$(SolutionDir)/../../../../../../ports/win32/build/vs_2019/$(Configuration)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>gx.lib;fx.lib;tx.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>gx.lib;tx.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug_no_threadx|Win32'">
