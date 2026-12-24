@@ -32,7 +32,7 @@ rem switch to the folder this script resides in. Don't assume absolute paths bec
 pushd "%~dp0"
 
 cd ..\test\guix_studio_test\test_view
-call python test_main.py -b --output_junit
+call python -u test_main.py -b --output_junit
 
 rem Save exit code for dotnet build.
 set EX=%ERRORLEVEL%
