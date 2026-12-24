@@ -7,6 +7,7 @@
 # https://opensource.org/licenses/MIT.
 #
 # SPDX-License-Identifier: MIT
+# Portions of this file were generated with AI assistance.
 
 import os
 import sys
@@ -52,7 +53,8 @@ def get_test_header():
     notes += "* Test batch pixelmap edit                            *\n"
     notes += "* Test pixelmap folder enable disable                 *\n"
     notes += "* Test pixelmap group enable disable                  *\n"
-    
+    return notes
+
 def run_new_project_create(project_name):
 
     # create a new project
