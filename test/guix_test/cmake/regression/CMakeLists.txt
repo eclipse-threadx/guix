@@ -468,6 +468,7 @@ set(all_widgets_REG_TESTS
     guix_text_button_text_get_no_output
     guix_utility_utf8_string_character
     guix_utility_math_sqrt_no_output
+    guix_utility_math_asin_acos_no_output
     guix_text_button_text_set_no_output
     guix_text_scroll_wheel_event_process_no_output
     guix_widget_back_attach
