@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -42,7 +43,8 @@
 /*  DESCRIPTION                                                           */
 /*                                                                        */
 /*    This service sets the supplied resource ID to the specified         */
-/*    color in the system color table.                                    */
+/*    color in the system color table. Returns GX_INVALID_RESOURCE_ID     */
+/*    if the resource ID is outside the color table.                      */
 /*                                                                        */
 /*  INPUT                                                                 */
 /*                                                                        */
@@ -66,6 +68,12 @@
 /**************************************************************************/
 UINT  _gx_display_color_set(GX_DISPLAY *display, GX_RESOURCE_ID resource_id, GX_COLOR new_color)
 {
+
+    /* Check that the resource ID is within the color table.  */
+    if (resource_id >= display -> gx_display_color_table_size)
+    {
+        return(GX_INVALID_RESOURCE_ID);
+    }
 
     /* Change the associated color.  */
     display -> gx_display_color_table[resource_id] = new_color;
