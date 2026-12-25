@@ -868,10 +868,67 @@ INT  index;
             if (code_value <= 15)
             {
                 /* Represent code lengths of 0-15 */
+                repeat = 1;
+            }
+            else if (code_value == 16)
+            {
+                /* repeat previous */
+                /* 2 bits repeat length*/
+                _gx_image_reader_png_bits_get(png, 2, &repeat);
+                _gx_image_reader_png_bits_skip(2);
+                repeat &= 0x3;
+                repeat += 3;
+
+                if (i < 1)
+                {
+                    return GX_FAILURE;
+                }
+                else if ((i - 1) < hlit)
+                {
+                    code_value = (UINT)png -> gx_png_huffman_lit_code_len[i - 1];
+                }
+                else
+                {
+                    code_value = (UINT)png -> gx_png_huffman_dist_code_len[i - 1 - hlit];
+                }
+            }
+            else
+            {
+                if (code_value == 17)
+                {
+                    /* repeat 0 */
+                    /* 3 bits repeat length */
+                    _gx_image_reader_png_bits_get(png, 3, &repeat);
+                    _gx_image_reader_png_bits_skip(3);
+                    repeat &= 0x7;
+                    repeat += 3;
+                }
+                else
+                {
+                    /* code_value = 18. */
+                    /* repeat 0*/
+                    /* 7 bits repeat length */
+                    _gx_image_reader_png_bits_get(png, 7, &repeat);
+                    _gx_image_reader_png_bits_skip(7);
+                    repeat &= 0x7f;
+                    repeat += 11;
+                }
+
+                code_value = 0;
+            }
+
+            /* The literal/length and distance code lengths form one sequence, so a
+               repeat may run from one table into the other but not past the end.  */
+            if (repeat > (hlit + hdist - i))
+            {
+                return GX_FAILURE;
+            }
+
+            for (; repeat > 0; repeat--)
+            {
                 if (i < hlit)
                 {
                     png -> gx_png_huffman_lit_code_len[i] = (INT)code_value;
-
                     png -> gx_png_huffman_lit_bits_count[code_value]++;
                 }
                 else
@@ -881,84 +938,6 @@ INT  index;
                 }
 
                 i++;
-            }
-            else
-            {
-                if (code_value == 16)
-                {
-                    /* repeat previous */
-                    /* 2 bits repeat length*/
-                    _gx_image_reader_png_bits_get(png, 2, &repeat);
-                    _gx_image_reader_png_bits_skip(2);
-                    repeat &= 0x3;
-                    repeat += 3;
-
-                    if (i < 1)
-                    {
-                        return GX_FALSE;
-                    }
-                    else if ((i - 1) < hlit)
-                    {
-                        code_value = (UINT)png -> gx_png_huffman_lit_code_len[i - 1];
-                    }
-                    else
-                    {
-                        code_value = (UINT)png -> gx_png_huffman_dist_code_len[i - 1 - hlit];
-                    }
-
-                    if (i < hlit)
-                    {
-                        png -> gx_png_huffman_lit_bits_count[code_value] += (INT)repeat;
-
-                        while (repeat--)
-                        {
-                            png -> gx_png_huffman_lit_code_len[i++] = (INT)code_value;
-                        }
-                    }
-                    else
-                    {
-                        png -> gx_png_huffman_dist_bits_count[code_value] += (INT)repeat;
-
-                        while (repeat--)
-                        {
-                            png -> gx_png_huffman_dist_code_len[i - hlit] = (INT)code_value;
-                            i++;
-                        }
-                    }
-                }
-                else
-                {
-                    if (code_value == 17)
-                    {
-                        /* repeat 0 */
-                        /* 3 bits repeat length */
-                        _gx_image_reader_png_bits_get(png, 3, &repeat);
-                        _gx_image_reader_png_bits_skip(3);
-                        repeat &= 0x7;
-                        repeat += 3;
-                    }
-                    else
-                    {
-                        /* code_value = 18. */
-                        /* repeat 0*/
-                        /* 7 bits repeat length */
-                        _gx_image_reader_png_bits_get(png, 7, &repeat);
-                        _gx_image_reader_png_bits_skip(7);
-                        repeat &= 0x7f;
-                        repeat += 11;
-                    }
-
-                    if (i < hlit)
-                    {
-                        memset(png -> gx_png_huffman_lit_code_len + i, 0, repeat * sizeof(INT));
-                    }
-                    else
-                    {
-                        memset(png -> gx_png_huffman_dist_code_len + i - hlit, 0, repeat * sizeof(INT));
-                    }
-
-                    i += repeat;
-                }
             }
         }
         else
@@ -977,6 +956,8 @@ INT  index;
         png -> gx_png_huffman_dist_bits_count[i] += png -> gx_png_huffman_dist_bits_count[i - 1];
     }
 
+    /* Each table receives one entry per nonzero code length in its part of the
+       sequence, at most hlit or hdist, which the caller limits to the table sizes.  */
     memset(pos, -1, 16 * sizeof(INT));
 
     for (i = 0; i < hlit; i++)
@@ -1002,12 +983,6 @@ INT  index;
             if (pos[index] == -1)
             {
                 pos[index] = png -> gx_png_huffman_dist_bits_count[index - 1];
-            }
-
-            if (pos[index] >= GX_PNG_HUFFMAN_DIST_TABLE_SIZE)
-            {
-                /* Invalid data. */
-                return GX_FAILURE;
             }
 
             png -> gx_png_huffman_dist_table[pos[index]++] = (INT)i;
@@ -1496,6 +1471,13 @@ INT  nlen;
             }
             _gx_image_reader_png_bits_skip(5);
             hdist = (hdist & 0x1f) + 1;
+
+            /* Literal/length codes 286 and 287 and distance codes 30 and 31 never
+               occur in a valid stream and have no entry in the decoding tables.  */
+            if ((hlit > GX_PNG_HUFFMAN_LIT_TABLE_SIZE) || (hdist > GX_PNG_HUFFMAN_DIST_TABLE_SIZE))
+            {
+                return GX_FAILURE;
+            }
 
             /* # of Code Length codes */
             if (_gx_image_reader_png_bits_get(png, 4, (unsigned int *)&hclen) != GX_SUCCESS)
