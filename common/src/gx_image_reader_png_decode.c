@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -1260,8 +1261,8 @@ INT index;
         /* Contains a series of one-byte alpha values.  */
         png -> gx_png_trans_num = png -> gx_png_trunk_end_index - png -> gx_png_data_index;
 
-        /* For color type 3, tRNS can contain fewer values than there are palette entries. */
-        if (png -> gx_png_trans_num > 256)
+        /* For color type 3, tRNS can contain fewer values than there are palette entries, but not more. */
+        if ((png -> gx_png_trans_num == 0) || (png -> gx_png_trans_num > png -> gx_png_palette_table_size))
         {
             return GX_INVALID_VALUE;
         }
@@ -1269,10 +1270,11 @@ INT index;
     else
     {
         /* For color type 0, the tRNS chunk contains a single two-bytes gray level value.
-           For color type 2, the tRNS chunk contains a single two-bytes RGB color value. */
-        png -> gx_png_trans_num = (png -> gx_png_trunk_end_index - png -> gx_png_data_index) >> 1;
+           For color type 2, it contains three two-bytes values: red, green and blue.
+           The pixel readers read every value, so the length must match exactly. */
+        png -> gx_png_trans_num = (png -> gx_png_color_type == 0) ? 1 : 3;
 
-        if (png -> gx_png_trans_num > 3)
+        if ((png -> gx_png_trunk_end_index - png -> gx_png_data_index) != (png -> gx_png_trans_num << 1))
         {
             return GX_INVALID_VALUE;
         }
@@ -2045,6 +2047,14 @@ GX_BOOL decoded_done = GX_FALSE;
             }
             else if ((strncmp(chunk_type, "tRNS", 4) == 0) && (png.gx_png_trans == GX_NULL))
             {
+                /* The layout of tRNS depends on the color type from IHDR and, for
+                   palette images, on the size of the palette that precedes it.  */
+                if ((!ihdr_done) || ((png.gx_png_color_type == 3) && (!plte_done)))
+                {
+                    status = GX_INVALID_FORMAT;
+                    break;
+                }
+
                 /* Read transparent information. */
                 status = _gx_image_reader_png_tRNS_chunk_read(&png);
             }
