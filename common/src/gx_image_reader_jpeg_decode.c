@@ -869,6 +869,8 @@ uint8x16_t        vstroffset = {0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3};
 int16x8_t         vtemp16;
 int8x16_t         vtemp8;
 int16_t const    *base;
+int32_t const    *block32;
+int32_t const    *quant_table32;
 
     /* Perform 2-D DCT by applying first a 1-D DCT over the rows
        followed by a 1-D DCT over the columns of the input-data matrix.*/
@@ -879,42 +881,46 @@ int16_t const    *base;
         vstroffset[2 + index * 4] += (stride << 1);
     }
 
+    /* The gathers take int32_t pointers. INT has the same width and signedness,
+       but is a distinct type where int32_t is long.  */
+    block32 = (int32_t const *)block;
+    quant_table32 = (int32_t const *)quant_table;
 
     for (index = 0; index < 2; index++)
     {
         output_data = temp_block + 32 * index;
 
         /* Load data. */
-        vrow0 = vldrwq_gather_shifted_offset_s32(block, voffset[0][index]);
-        vtemp = vldrwq_gather_shifted_offset_s32(quant_table, voffset[0][index]);
+        vrow0 = vldrwq_gather_shifted_offset_s32(block32, voffset[0][index]);
+        vtemp = vldrwq_gather_shifted_offset_s32(quant_table32, voffset[0][index]);
         vrow0 = vmulq_s32(vrow0, vtemp);
 
-        vrow1 = vldrwq_gather_shifted_offset_s32(block, voffset[1][index]);
-        vtemp = vldrwq_gather_shifted_offset_s32(quant_table, voffset[1][index]);
+        vrow1 = vldrwq_gather_shifted_offset_s32(block32, voffset[1][index]);
+        vtemp = vldrwq_gather_shifted_offset_s32(quant_table32, voffset[1][index]);
         vrow1 = vmulq_s32(vrow1, vtemp);
 
-        vrow2 = vldrwq_gather_shifted_offset_s32(block, voffset[2][index]);
-        vtemp = vldrwq_gather_shifted_offset_s32(quant_table, voffset[2][index]);
+        vrow2 = vldrwq_gather_shifted_offset_s32(block32, voffset[2][index]);
+        vtemp = vldrwq_gather_shifted_offset_s32(quant_table32, voffset[2][index]);
         vrow2 = vmulq_s32(vrow2, vtemp);
 
-        vrow3 = vldrwq_gather_shifted_offset_s32(block, voffset[3][index]);
-        vtemp = vldrwq_gather_shifted_offset_s32(quant_table, voffset[3][index]);
+        vrow3 = vldrwq_gather_shifted_offset_s32(block32, voffset[3][index]);
+        vtemp = vldrwq_gather_shifted_offset_s32(quant_table32, voffset[3][index]);
         vrow3 = vmulq_s32(vrow3, vtemp);
 
-        vrow4 = vldrwq_gather_shifted_offset_s32(block, voffset[4][index]);
-        vtemp = vldrwq_gather_shifted_offset_s32(quant_table, voffset[4][index]);
+        vrow4 = vldrwq_gather_shifted_offset_s32(block32, voffset[4][index]);
+        vtemp = vldrwq_gather_shifted_offset_s32(quant_table32, voffset[4][index]);
         vrow4 = vmulq_s32(vrow4, vtemp);
 
-        vrow5 = vldrwq_gather_shifted_offset_s32(block, voffset[5][index]);
-        vtemp = vldrwq_gather_shifted_offset_s32(quant_table, voffset[5][index]);
+        vrow5 = vldrwq_gather_shifted_offset_s32(block32, voffset[5][index]);
+        vtemp = vldrwq_gather_shifted_offset_s32(quant_table32, voffset[5][index]);
         vrow5 = vmulq_s32(vrow5, vtemp);
 
-        vrow6 = vldrwq_gather_shifted_offset_s32(block, voffset[6][index]);
-        vtemp = vldrwq_gather_shifted_offset_s32(quant_table, voffset[6][index]);
+        vrow6 = vldrwq_gather_shifted_offset_s32(block32, voffset[6][index]);
+        vtemp = vldrwq_gather_shifted_offset_s32(quant_table32, voffset[6][index]);
         vrow6 = vmulq_s32(vrow6, vtemp);
 
-        vrow7 = vldrwq_gather_shifted_offset_s32(block, voffset[7][index]);
-        vtemp = vldrwq_gather_shifted_offset_s32(quant_table, voffset[7][index]);
+        vrow7 = vldrwq_gather_shifted_offset_s32(block32, voffset[7][index]);
+        vtemp = vldrwq_gather_shifted_offset_s32(quant_table32, voffset[7][index]);
         vrow7 = vmulq_s32(vrow7, vtemp);
 
         /*  Prescale.  */
