@@ -708,15 +708,15 @@ VOID resize_window_draw(GX_WINDOW *widget);
 UINT next_button_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT scroll_wheel_screen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT day_wheel_value_format(GX_NUMERIC_SCROLL_WHEEL *wheel, INT row, GX_STRING *string);
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 UINT shapesscreen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID graphics_draw(GX_WINDOW *widget);
 UINT sprite_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID apple_window_draw(GX_WINDOW *widget);
 UINT rotate_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID pixelmap_draw(GX_WINDOW *widget);
-VOID numeric_pixelmap_format_func(GX_NUMERIC_PIXELMAP_PROMPT *, INT);
-VOID format_func(GX_NUMERIC_PROMPT *, INT);
+VOID numeric_pixelmap_format_func(GX_NUMERIC_PIXELMAP_PROMPT *prompt, INT value);
+VOID format_func(GX_NUMERIC_PROMPT *prompt, INT value);
 UINT pic_screen_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID pic_window_draw(GX_WINDOW *widget);
 

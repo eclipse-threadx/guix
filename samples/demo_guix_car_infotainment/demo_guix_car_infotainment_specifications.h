@@ -482,7 +482,7 @@ UINT screen_base_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT base_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT video_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID video_screen_pixelmap_button_draw(GX_PIXELMAP_BUTTON *widget);
-VOID time_value_format(GX_NUMERIC_PROMPT *, INT);
+VOID time_value_format(GX_NUMERIC_PROMPT *prompt, INT value);
 UINT audio_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT phone_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT climate_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);

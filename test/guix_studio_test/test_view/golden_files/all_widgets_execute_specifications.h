@@ -625,9 +625,9 @@ UINT scroll_wheel_screen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 GX_CONST GX_CHAR *day_wheel_value_format(GX_NUMERIC_SCROLL_WHEEL *wheel, INT row);
 UINT sprite_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID apple_window_draw(GX_WINDOW *widget);
-VOID numeric_pixelmap_format_func(GX_NUMERIC_PIXELMAP_PROMPT *, INT);
-VOID format_func(GX_NUMERIC_PROMPT *, INT);
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID numeric_pixelmap_format_func(GX_NUMERIC_PIXELMAP_PROMPT *prompt, INT value);
+VOID format_func(GX_NUMERIC_PROMPT *prompt, INT value);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 

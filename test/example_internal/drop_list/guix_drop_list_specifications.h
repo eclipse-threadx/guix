@@ -142,7 +142,7 @@ extern DROP_LIST_CHILD_WIN_CONTROL_BLOCK drop_list_child_win;
 
 /* Declare event process functions, draw functions, and callback functions     */
 
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 

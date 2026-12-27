@@ -427,7 +427,7 @@ UINT gauge_event_handle(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID gauge_prompt_draw(GX_PROMPT *widget);
 UINT ModalWinEvent(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT next_button_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 UINT buttons_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */

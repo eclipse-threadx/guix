@@ -170,7 +170,7 @@ extern MAIN_WINDOW_CONTROL_BLOCK main_window;
 
 UINT main_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID line_win_draw(GX_WINDOW *widget);
-VOID drop_list_color_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_color_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 

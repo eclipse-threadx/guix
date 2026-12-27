@@ -539,7 +539,7 @@ extern HOME_SCREEN_CONTROL_BLOCK home_screen;
 VOID root_home_button_draw(GX_PIXELMAP_BUTTON *widget);
 UINT main_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT weather_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
-VOID time_format(GX_NUMERIC_PROMPT *, INT);
+VOID time_format(GX_NUMERIC_PROMPT *prompt, INT value);
 UINT music_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID custom_pixelmap_button_draw(GX_PIXELMAP_BUTTON *widget);
 UINT message_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);

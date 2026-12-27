@@ -631,12 +631,12 @@ UINT scroll_frame_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID scroll_frame_draw(GX_WINDOW *widget);
 VOID custom_text_button_draw(GX_TEXT_BUTTON *widget);
 VOID custom_icon_button_draw(GX_ICON_BUTTON *widget);
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 UINT slider_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT text_screen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID custom_transparent_prompt_thick_border_draw(GX_PROMPT *widget);
-VOID numeric_prompt_format_func(GX_NUMERIC_PROMPT *, INT);
-VOID numeric_pixelmap_prompt_format_func(GX_NUMERIC_PIXELMAP_PROMPT *, INT);
+VOID numeric_prompt_format_func(GX_NUMERIC_PROMPT *prompt, INT value);
+VOID numeric_pixelmap_prompt_format_func(GX_NUMERIC_PIXELMAP_PROMPT *prompt, INT value);
 VOID custom_button_draw(GX_BUTTON *widget);
 VOID custom_multi_line_text_button_draw(GX_MULTI_LINE_TEXT_BUTTON *widget);
 

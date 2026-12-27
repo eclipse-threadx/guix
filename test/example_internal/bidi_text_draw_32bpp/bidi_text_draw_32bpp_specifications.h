@@ -304,8 +304,8 @@ extern MAIN_SCREEN_CONTROL_BLOCK main_screen;
 
 /* Declare event process functions, draw functions, and callback functions     */
 
-VOID numeric_prompt_format(GX_NUMERIC_PROMPT *, INT);
-VOID numeric_pixelmap_prompt_format(GX_NUMERIC_PIXELMAP_PROMPT *, INT);
+VOID numeric_prompt_format(GX_NUMERIC_PROMPT *prompt, INT value);
+VOID numeric_pixelmap_prompt_format(GX_NUMERIC_PIXELMAP_PROMPT *prompt, INT value);
 UINT numeric_scroll_row_format(GX_NUMERIC_SCROLL_WHEEL *wheel, INT row, GX_STRING *string);
 UINT main_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 
