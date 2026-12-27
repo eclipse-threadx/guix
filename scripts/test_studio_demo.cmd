@@ -34,7 +34,8 @@ pushd "%~dp0"
 cd ..\test\guix_studio_test\test_demo
 
 cmake .
-ctest -j8 -T test --no-compress-output  --test-output-size-passed 4096 --test-output-size-failed 4096 -O studio_test_demo_report.txt --output-junit studio_test_demo_report.xml
+if ERRORLEVEL 1 exit /B %ERRORLEVEL%
+ctest -j8 -T test --no-tests=error --no-compress-output  --test-output-size-passed 4096 --test-output-size-failed 4096 -O studio_test_demo_report.txt --output-junit studio_test_demo_report.xml
 
 rem Save exit code for dotnet build.
 set EX=%ERRORLEVEL%
