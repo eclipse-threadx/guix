@@ -1,6 +1,7 @@
-CMAKE_MINIMUM_REQUIRED(VERSION 3.4)
+# Portions of this file were generated with AI assistance.
+CMAKE_MINIMUM_REQUIRED(VERSION 3.10...3.31)
 PROJECT(guix_demo_test)
-INCLUDE(DART)
+INCLUDE(CTest)
 
 ENABLE_TESTING()
 
