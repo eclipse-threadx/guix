@@ -8,6 +8,7 @@
  *
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 #ifndef _STUDIOX_INCLUDES
@@ -33,7 +34,7 @@
 #include "studiox.h"
 #include "studiox_constants.h"
 #include "gx_api.h"
-#include "scrollhelper.h"
+#include "ScrollHelper.h"
 #include "gx_win32_display_driver.h"
 extern "C"{
 #include "studiox_screen_driver.h"
