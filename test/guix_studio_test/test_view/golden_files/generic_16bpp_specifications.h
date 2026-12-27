@@ -313,8 +313,8 @@ extern WINDOW_CONTROL_BLOCK window;
 
 /* Declare event process functions, draw functions, and callback functions     */
 
-VOID callback_name(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
-VOID callback_name(GX_HORIZONTAL_LIST *, GX_WIDGET *, INT);
+VOID callback_name(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
+VOID callback_name(GX_HORIZONTAL_LIST *list, GX_WIDGET *widget, INT index);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 

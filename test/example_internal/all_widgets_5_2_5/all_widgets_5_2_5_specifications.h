@@ -383,7 +383,7 @@ extern BUTTON_SCREEN_CONTROL_BLOCK button_screen;
 UINT sprite_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID apple_window_draw(GX_WINDOW *widget);
 UINT next_button_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 UINT buttons_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */

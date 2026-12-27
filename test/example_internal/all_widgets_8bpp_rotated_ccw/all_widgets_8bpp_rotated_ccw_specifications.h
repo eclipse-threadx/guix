@@ -699,10 +699,10 @@ UINT shapesscreen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID graphics_draw(GX_WINDOW *widget);
 UINT rotate_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID pixelmap_draw(GX_WINDOW *widget);
-VOID numeric_pixelmap_format_func(GX_NUMERIC_PIXELMAP_PROMPT *, INT);
-VOID format_func(GX_NUMERIC_PROMPT *, INT);
+VOID numeric_pixelmap_format_func(GX_NUMERIC_PIXELMAP_PROMPT *prompt, INT value);
+VOID format_func(GX_NUMERIC_PROMPT *prompt, INT value);
 UINT window_screen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 

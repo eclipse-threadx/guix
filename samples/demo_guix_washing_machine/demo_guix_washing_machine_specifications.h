@@ -275,7 +275,7 @@ extern MAIN_SCREEN_CONTROL_BLOCK main_screen;
 
 /* Declare event process functions, draw functions, and callback functions     */
 
-VOID time_format(GX_NUMERIC_PROMPT *, INT);
+VOID time_format(GX_NUMERIC_PROMPT *prompt, INT value);
 UINT mode_select_window_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT water_level_window_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT temperature_window_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);

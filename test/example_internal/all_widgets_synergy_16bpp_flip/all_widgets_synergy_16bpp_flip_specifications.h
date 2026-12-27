@@ -747,7 +747,7 @@ VOID _gx_synergy_jpeg_draw (GX_DRAW_CONTEXT *p_context, INT x, INT y, GX_PIXELMA
 
 UINT glyph_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID apple_window_draw(GX_WINDOW *widget);
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 

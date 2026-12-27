@@ -697,7 +697,7 @@ extern MAIN_SCREEN_CONTROL_BLOCK main_screen;
 UINT thermostat_base_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID thermostat_radial_slider_value_update(GX_RADIAL_SLIDER *slider);
 VOID custom_radial_slider_draw(GX_RADIAL_SLIDER *widget);
-VOID power_value_format(GX_NUMERIC_PROMPT *, INT);
+VOID power_value_format(GX_NUMERIC_PROMPT *prompt, INT value);
 UINT lights_base_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID radial_slider_value_update(GX_RADIAL_SLIDER *slider);
 UINT locks_page_1_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
@@ -707,7 +707,7 @@ UINT screen_base_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT slide_win_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT main_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID main_screen_draw(GX_WINDOW *widget);
-VOID time_format(GX_NUMERIC_PROMPT *, INT);
+VOID time_format(GX_NUMERIC_PROMPT *prompt, INT value);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 

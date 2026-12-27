@@ -343,11 +343,11 @@ extern MAIN_SCREEN_CONTROL_BLOCK main_screen;
 
 UINT complete_window_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 UINT sequence_window_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
-VOID mode_value_format(GX_NUMERIC_PROMPT *, INT);
-VOID timer_value_format(GX_NUMERIC_PROMPT *, INT);
+VOID mode_value_format(GX_NUMERIC_PROMPT *prompt, INT value);
+VOID timer_value_format(GX_NUMERIC_PROMPT *prompt, INT value);
 VOID task_icon_draw(GX_ICON *widget);
 VOID task_title_draw(GX_PROMPT *widget);
-VOID position_value_format(GX_NUMERIC_PROMPT *, INT);
+VOID position_value_format(GX_NUMERIC_PROMPT *prompt, INT value);
 UINT main_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID main_screen_draw(GX_WINDOW *widget);
 VOID mode_button_draw(GX_PIXELMAP_BUTTON *widget);

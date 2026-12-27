@@ -282,7 +282,7 @@ VOID med_level_draw(GX_PROMPT *widget);
 UINT vitals_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID waveform_draw(GX_WINDOW *widget);
 UINT patients_screen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
-VOID patient_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID patient_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 UINT med_screen_base_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID page_button_draw(GX_PIXELMAP_BUTTON *widget);
 

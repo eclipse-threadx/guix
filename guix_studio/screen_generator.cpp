@@ -3381,7 +3381,7 @@ void screen_generator::PrototypeCallbacks(widget_info *info)
             {
             case GX_TYPE_VERTICAL_LIST:
             case GX_TYPE_DROP_LIST:
-                out.Format(_T("VOID %s(GX_VERTICAL_LIST *, GX_WIDGET *, INT);\n"), info->callback_func);
+                out.Format(_T("VOID %s(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);\n"), info->callback_func);
 
                 if (!IsItemInArray<CString>(name_list, out))
                 {
@@ -3391,7 +3391,7 @@ void screen_generator::PrototypeCallbacks(widget_info *info)
                 break;
             
             case GX_TYPE_HORIZONTAL_LIST:
-                out.Format(_T("VOID %s(GX_HORIZONTAL_LIST *, GX_WIDGET *, INT);\n"), info->callback_func);
+                out.Format(_T("VOID %s(GX_HORIZONTAL_LIST *list, GX_WIDGET *widget, INT index);\n"), info->callback_func);
 
                 if (!IsItemInArray<CString>(name_list, out))
                 {
@@ -3463,7 +3463,7 @@ void screen_generator::PrototypeCallbacks(widget_info *info)
             switch ( info->basetype)
             {
             case GX_TYPE_NUMERIC_PROMPT:
-                out.Format(_T("VOID %s(GX_NUMERIC_PROMPT *, INT);\n"), info->format_func);
+                out.Format(_T("VOID %s(GX_NUMERIC_PROMPT *prompt, INT value);\n"), info->format_func);
 
                 if (!IsItemInArray<CString>(name_list, out))
                 {
@@ -3473,7 +3473,7 @@ void screen_generator::PrototypeCallbacks(widget_info *info)
                 break;
 
             case GX_TYPE_NUMERIC_PIXELMAP_PROMPT:
-                out.Format(_T("VOID %s(GX_NUMERIC_PIXELMAP_PROMPT *, INT);\n"), info->format_func);
+                out.Format(_T("VOID %s(GX_NUMERIC_PIXELMAP_PROMPT *prompt, INT value);\n"), info->format_func);
 
                 if (!IsItemInArray<CString>(name_list, out))
                 {

@@ -499,9 +499,9 @@ extern TEMPLATE_CONTROL_BLOCK template;
 UINT schedule_screen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID schedule_win_draw(GX_WINDOW *widget);
 UINT patients_screen_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
-VOID patient_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID patient_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 UINT vitals_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
-VOID insulin_value_format(GX_NUMERIC_PROMPT *, INT);
+VOID insulin_value_format(GX_NUMERIC_PROMPT *prompt, INT value);
 UINT template_event_handler(GX_WINDOW *widget, GX_EVENT *event_ptr);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */

@@ -748,7 +748,7 @@ VOID _gx_dave2d_png_draw(GX_DRAW_CONTEXT *context, INT xpos, INT ypos, GX_PIXELM
 
 UINT glyph_screen_event_process(GX_WINDOW *widget, GX_EVENT *event_ptr);
 VOID apple_window_draw(GX_WINDOW *widget);
-VOID drop_list_row_create(GX_VERTICAL_LIST *, GX_WIDGET *, INT);
+VOID drop_list_row_create(GX_VERTICAL_LIST *list, GX_WIDGET *widget, INT index);
 
 /* Declare the GX_STUDIO_DISPLAY_INFO structure                                */
 
