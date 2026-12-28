@@ -1321,6 +1321,7 @@ set(graphics_32bpp_REG_TESTS
     guix_graphics_rectangle_draw
     guix_generic_ellipse_fill
     guix_generic_wide_arc_draw
+    guix_arc_outline_clip_no_output
     guix_generic_aliased_wide_ellipse_draw
     guix_generic_wide_ellipse_draw
     guix_generic_shape_fill

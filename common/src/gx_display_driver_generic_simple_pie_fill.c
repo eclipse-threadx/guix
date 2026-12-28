@@ -7,6 +7,7 @@
  * 
  * SPDX-License-Identifier: MIT
  **************************************************************************/
+// Portions of this file were generated with AI assistance.
 
 
 /**************************************************************************/
@@ -511,8 +512,12 @@ GX_FILL_PIXELMAP_INFO info;
             }
             else
             {
-                line_draw(context, pLineEnds[Index], pLineEnds[Index + 1], cury, 1,
-                          brush -> gx_brush_fill_color);
+                /* Clamping reverses a span that lies outside the clip rectangle. */
+                if (pLineEnds[Index] <= pLineEnds[Index + 1])
+                {
+                    line_draw(context, pLineEnds[Index], pLineEnds[Index + 1], cury, 1,
+                              brush -> gx_brush_fill_color);
+                }
             }
         }
         else
