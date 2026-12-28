@@ -24,7 +24,7 @@ jobs:
       pull-requests: write
       pages: write
       id-token: write
-    uses: eclipse-threadx/threadx/.github/workflows/regression_template.yml@c735b12c714e27431374a40163aa0af9619a52d3
+    uses: eclipse-threadx/threadx/.github/workflows/regression_template.yml@ba36f69506251572438d73e16acd10aa06db2ef7
     with:
       install_script: ./scripts/ci_install.sh
       build_script: ./scripts/ci_build.sh
