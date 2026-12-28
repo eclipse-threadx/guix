@@ -281,6 +281,7 @@ set(all_widgets_REG_TESTS
     guix_horizontal_gradient_no_output
     guix_all_widgets_canvas_copy_blend
     guix_all_widgets_display_color_set
+    guix_all_widgets_display_color_set_bounds_no_output
     guix_all_widgets_horizontal_32bpp
     guix_all_widgets_progress_bar_32bpp
     guix_binres_language_table_load_no_output
