@@ -6,7 +6,7 @@
 @rem https://opensource.org/licenses/MIT.
 @rem
 @rem SPDX-License-Identifier: MIT
-# Portions of this file were generated with AI assistance.
+@rem Portions of this file were generated with AI assistance.
 
 rem Initialize the developer environment just like a developer box. The Visual
 rem Studio edition differs between a developer machine and a GitHub runner, so
