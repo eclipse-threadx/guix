@@ -24,7 +24,7 @@ jobs:
       pull-requests: write
       pages: write
       id-token: write
-    uses: eclipse-threadx/threadx/.github/workflows/regression_template.yml@c735b12c714e27431374a40163aa0af9619a52d3
+    uses: eclipse-threadx/threadx/.github/workflows/regression_template.yml@ba36f69506251572438d73e16acd10aa06db2ef7
     with:
       install_script: ./scripts/ci_install.sh
       build_script: ./scripts/ci_build.sh
@@ -33,10 +33,10 @@ jobs:
       result_affix: GUIX
       # The install step here also builds default_build_coverage, because the
       # suite is staged across the three steps to fit their limits. The best run
-      # on record took 8.2 of the default ten minutes and four have been lost at
-      # the cap, so the packages and the checkout have been leaving too little
+      # on record took 8.2 of the ten minutes it once had and four were lost at
+      # that cap, so the packages and the checkout have been leaving too little
       # of it for the build. See issue #205 for moving that build out.
-      install_timeout_minutes: 20
+      install_timeout_minutes: 25
       # Five configurations are built here, and the best run on record took 11.8
       # of the default fifteen minutes. Six advisories added regression tests
       # this week, so that margin is closing rather than steady.
