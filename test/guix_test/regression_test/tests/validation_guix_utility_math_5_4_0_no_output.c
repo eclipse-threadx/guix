@@ -24,11 +24,9 @@
    The expected values come from the C library, scaled the same way:
    256 * sin(angle / 256 degrees) and 256 * cos(angle / 256 degrees), within
    2, since GUIX reads a table of quarter degrees truncated to whole 1/256
-   units; asin(x / 256) and acos(x / 256) in degrees, within 1, at points away
-   from the three largest table entries, x = 252, 254 and 255, which are 1 to
-   5 degrees above the C library's value. An x outside [-256, 256] has no arc
-   sine: the functions return their initial value, 0 for asin, and acos
-   returns 90 - asin. */
+   units; asin(x / 256) and acos(x / 256) in degrees, within 1, for every x
+   in [-256, 256]. An x outside [-256, 256] has no arc sine: the functions
+   return their initial value, 0 for asin, and acos returns 90 - asin. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -60,8 +58,7 @@ static ULONG     test_thread_stack[8192 / sizeof(ULONG)];
 /* Negative angles, one in each quadrant after the turn is added, and more than a turn below zero.  */
 static const INT test_angles[] = {-1, -256, -5000, -30000, -50000, -80000, -92160, -100000, -200000};
 
-/* Arc sine arguments, in and outside the domain.  */
-static const INT test_x[] = {-256, -200, -128, 0, 128, 200, 256};
+/* Arc sine arguments outside the domain.  */
 static const INT test_outside_x[] = {257, 300, 1000, -257, -300, -1000};
 
 static VOID test_thread_entry(ULONG id)
@@ -97,10 +94,8 @@ INT    value;
         }
     }
 
-    for (index = 0; index < sizeof(test_x) / sizeof(test_x[0]); index++)
+    for (x = -256; x <= 256; x++)
     {
-        x = test_x[index];
-
         value = gx_utility_math_asin(x);
         expected = asin((double)x / 256.0) * 180.0 / TEST_PI;
         if (fabs(value - expected) >= 1.0)
