@@ -4,6 +4,8 @@
 """Regression tests for coverage artifacts and profile selection."""
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -151,6 +153,54 @@ class CoverageReports(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     report.validate(selected)
             report.validate(['two'])
+
+
+class TestResults(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.build = Path(directory.name)
+        patch = mock.patch.object(report, 'BUILD', self.build)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def run_profile(self, name, entries):
+        directory = self.build / name
+        directory.mkdir()
+        executable = Path(sys.executable).as_posix()
+        definitions = [f'add_test({test} "{executable}" "-c" "raise SystemExit({code})")'
+                       for test, code in entries]
+        (directory / 'CTestTestfile.cmake').write_text('\n'.join(definitions))
+        return subprocess.run(
+            ['ctest', '--test-dir', str(directory), '--output-log', str(directory / (name + '.txt')),
+             '--output-junit', str(directory / (name + '.xml'))],
+            capture_output=True, text=True)
+
+    def test_failed_profile_keeps_results_for_both_profiles(self):
+        clean = self.run_profile('clean', [('passing', 0)])
+        self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+        report.results(['clean'])
+        mixed = self.run_profile('mixed', [('passing', 0), ('failing', 1)])
+        self.assertNotEqual(mixed.returncode, 0)
+
+        with self.assertRaisesRegex(ValueError, 'failing or unexecuted'):
+            report.results(['mixed', 'clean'])
+
+        summary = json.loads((self.build / 'results.txt').read_text())
+        self.assertEqual([(row['profile'], row['tests'], row['failures']) for row in summary],
+                         [('mixed', 2, 1), ('clean', 1, 0)])
+        for name in ('mixed', 'clean'):
+            directory = self.build / name
+            self.assertEqual((directory / 'Testing' / 'JUnit.xml').read_bytes(),
+                             (directory / (name + '.xml')).read_bytes())
+
+    def test_results_reject_inventory_changed_since_run(self):
+        result = self.run_profile('one', [('first', 0)])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        with (self.build / 'one' / 'CTestTestfile.cmake').open('a') as definitions:
+            definitions.write(f'\nadd_test(second "{Path(sys.executable).as_posix()}" "-V")\n')
+        with self.assertRaisesRegex(ValueError, 'JUnit count does not match CTest inventory'):
+            report.results(['one'])
 
 
 class TestScheduling(unittest.TestCase):
